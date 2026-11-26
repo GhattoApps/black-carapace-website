@@ -1,74 +1,138 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ProductPreview } from "@/components/ProductPreview";
+import { GuardCommandFlowDiagram } from "@/components/WorkflowDiagrams";
 import { Reveal } from "@/components/Reveal";
 
-const STATUS_ROWS = [
+const ROADMAP_STAGES = [
   {
-    area: "Multi-tenant estate & provider separation",
-    stage: "Foundation locally verified",
-    notes:
-      "Estate boundaries, contracted security firm isolation and authorized Supervisor estate switching verified in local regression suites.",
+    stage: "Stage 1 · Core foundation built",
+    tone: "verified",
+    items: [
+      {
+        title: "Estate & security company separation",
+        detail:
+          "Separate workspaces for estate committees and contracted security firms, plus multi-estate switching for supervisors, verified in internal testing.",
+      },
+      {
+        title: "Supervisor web portal & two-factor sign-in",
+        detail:
+          "Authenticated web command portal and two-factor protection for supervisor accounts verified in internal testing.",
+      },
+      {
+        title: "Guard onboarding & private photo storage",
+        detail:
+          "Approval-based guard onboarding and encrypted private media storage tested internally ahead of live site activation.",
+      },
+    ],
   },
   {
-    area: "Privileged Supervisor TOTP MFA & Web Command shell",
-    stage: "Foundation locally verified",
-    notes:
-      "Same-origin authenticated web shell and two-factor enforcement verified locally against synthetic accounts.",
+    stage: "Stage 2 · In active development",
+    tone: "active",
+    items: [
+      {
+        title: "Shift check-ins, offline mode & patrol workflows",
+        detail:
+          "Core security checks are working internally; live shift clock-in, offline patrol syncing and supervisor reconciliation are being completed.",
+      },
+      {
+        title: "Emergency alerts & guard safety controls",
+        detail:
+          "Core alert safeguards are tested internally; live escalation tiers, no-flash overrides and field device testing are up next.",
+      },
+    ],
   },
   {
-    area: "Two-stage Guard onboarding & private media foundations",
-    stage: "Foundation locally verified (synthetic)",
-    notes:
-      "Pending-approval Guard onboarding and private immutable media storage pipeline tested locally; hosted Guard activation remains disabled.",
-  },
-  {
-    area: "Shift clock-in, bounded offline leases & deterministic patrols",
-    stage: "Active development",
-    notes:
-      "Cryptographic event primitives are verified; live shift admission, offline patrol execution and server reconciliation are being completed.",
-  },
-  {
-    area: "Emergency SOS escalation & safety overrides",
-    stage: "Active development",
-    notes:
-      "Independent emergency storage primitives are implemented in lab tests; live operational escalation and field device runs are still ahead.",
-  },
-  {
-    area: "Vision AI review, silent earpiece PTT & Resident safety hub",
-    stage: "Planned (Phase 4)",
-    notes:
-      "Delayed broad-zone resident summaries, unit-fallback incident dispatch and assistive baseline reviews are planned after Phase 2–3 validation.",
+    stage: "Stage 3 · Planned next",
+    tone: "planned",
+    items: [
+      {
+        title: "Resident safety updates",
+        detail:
+          "15-minute delayed zone patrol summaries and house-or-unit issue reporting follow initial estate pilot validation.",
+      },
+      {
+        title: "Assistive visual comparison & silent audio",
+        detail:
+          "Day/night baseline comparison support and discreet earpiece voice clips are scheduled after core pilot operations.",
+      },
+    ],
   },
 ];
 
 export function PlatformPage() {
   return (
     <>
-      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-24 border-b border-[rgba(245,245,239,0.12)]">
+      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-22 border-b border-[rgba(245,245,239,0.12)]">
         <div className="bc-container max-w-4xl">
           <p className="bc-eyebrow text-[#B5CF84] m-0">THE PLATFORM</p>
-          <h1 className="mt-4 text-[2.25rem] sm:text-[3.1rem] font-semibold leading-[1.1] text-[#F5F5EF]">
-            Connected coordination across field, command and estate oversight.
+          <h1 className="mt-4 text-[2.15rem] sm:text-[3rem] font-semibold leading-[1.09] text-[#F5F5EF]">
+            One connected platform for guards, supervisors and estate committees.
           </h1>
-          <p className="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-[#D9DDD4]">
-            Black Carapace brings Guard workflows, Supervisor review, estate configuration and
-            future privacy-conscious resident visibility into a single coherent architecture — built
-            for the realities of private security operations.
+          <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-[#D9DDD4]">
+            Bring mobile patrol workflows, supervisor oversight, estate setup and future resident
+            updates together in one system built for real working conditions.
           </p>
         </div>
       </section>
 
-      <section className="surface-light bg-[#FFFFFF] text-[#101311] py-16 md:py-24">
+      {/* Architecture Bridge */}
+      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-22 border-b border-[#D9DDD4]">
         <div className="bc-container space-y-10">
           <Reveal>
-            <div className="max-w-2xl space-y-3">
-              <h2 className="text-[1.75rem] sm:text-[2.25rem] font-semibold text-[#101311]">
-                Four coordinated surfaces
+            <div className="max-w-3xl space-y-2.5">
+              <p className="bc-eyebrow text-[#3D453D] m-0">SYSTEM OVERVIEW</p>
+              <h2 className="text-[1.75rem] sm:text-[2.2rem] font-semibold text-[#101311]">
+                Built to keep field duty and oversight in sync
+              </h2>
+              <p className="max-w-[65ch] text-[1rem] text-[#3D453D] m-0">
+                Patrol checkpoints, safety overrides and shift timelines flow cleanly from field
+                devices into supervisor review while preserving strict privacy boundaries.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.04}>
+            <GuardCommandFlowDiagram />
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2 border-t border-[#D9DDD4]">
+            <div className="pt-4 space-y-1.5">
+              <h3 className="text-[1.0625rem] font-semibold text-[#101311]">Estate Workspace</h3>
+              <p className="text-[0.9375rem] text-[#3D453D] m-0">
+                Retains perimeter boundaries, fixed gate posts and incident history for the estate
+                even when contracted security companies rotate.
+              </p>
+            </div>
+            <div className="pt-4 space-y-1.5">
+              <h3 className="text-[1.0625rem] font-semibold text-[#101311]">Security Provider</h3>
+              <p className="text-[0.9375rem] text-[#3D453D] m-0">
+                Keeps staff rosters and guard appraisal records strictly private to the employing
+                security firm.
+              </p>
+            </div>
+            <div className="pt-4 space-y-1.5">
+              <h3 className="text-[1.0625rem] font-semibold text-[#101311]">Resident Privacy</h3>
+              <p className="text-[0.9375rem] text-[#3D453D] m-0">
+                Planned resident updates share delayed zone summaries rather than live guard routes
+                or gatehouse headcounts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Signature Preview */}
+      <section className="surface-light bg-[#FFFFFF] text-[#101311] py-16 md:py-22">
+        <div className="bc-container space-y-10">
+          <Reveal>
+            <div className="max-w-2xl space-y-2.5">
+              <h2 className="text-[1.75rem] sm:text-[2.2rem] font-semibold text-[#101311]">
+                Explore the connected workspaces
               </h2>
               <p className="text-[1rem] text-[#3D453D] m-0">
-                Inspect how each surface fits together. Every interface shown below is an
-                illustrative product preview aligned with our engineering specifications.
+                Explore how each workspace connects. The previews below illustrate the system
+                currently in active development.
               </p>
             </div>
           </Reveal>
@@ -77,55 +141,57 @@ export function PlatformPage() {
         </div>
       </section>
 
+      {/* Customer-Friendly Build Roadmap */}
       <section
         id="development-status"
-        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-24 border-t border-[#D9DDD4]"
+        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-22 border-t border-[#D9DDD4]"
       >
         <div className="bc-container space-y-10">
           <Reveal>
-            <div className="max-w-3xl space-y-3">
-              <p className="bc-eyebrow text-[#3D453D] m-0">TRANSPARENCY</p>
-              <h2 className="text-[1.75rem] sm:text-[2.25rem] font-semibold text-[#101311]">
-                Current engineering status
+            <div className="max-w-3xl space-y-2.5">
+              <p className="bc-eyebrow text-[#3D453D] m-0">BUILD TRANSPARENCY</p>
+              <h2 className="text-[1.75rem] sm:text-[2.2rem] font-semibold text-[#101311]">
+                Where development stands
               </h2>
-              <p className="text-[1rem] text-[#3D453D] m-0">
-                Black Carapace is under active development. We distinguish clearly between locally
-                verified foundation modules, capabilities in active development and planned
-                downstream phases.
+              <p className="max-w-[65ch] text-[1rem] text-[#3D453D] m-0">
+                Black Carapace is in active development ahead of our first pilot deployments. Here
+                is an honest view of what works in internal testing, what is currently being built
+                and what follows next.
               </p>
             </div>
           </Reveal>
 
-          <div className="overflow-hidden rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF]">
-            <div className="divide-y divide-[#D9DDD4]">
-              {STATUS_ROWS.map((row) => (
-                <div
-                  key={row.area}
-                  className="p-5 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start"
-                >
-                  <div className="lg:col-span-4 font-semibold text-[#101311] text-[0.9375rem]">
-                    {row.area}
-                  </div>
-                  <div className="lg:col-span-3">
-                    <span className="inline-block rounded-sm border border-[#D9DDD4] bg-[#F5F5EF] px-2.5 py-1 text-[0.75rem] font-semibold text-[#232923]">
-                      {row.stage}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {ROADMAP_STAGES.map((col) => (
+              <Reveal key={col.stage} className="h-full">
+                <div className="h-full rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF] p-6 space-y-5">
+                  <div className="pb-3.5 border-b border-[#D9DDD4]">
+                    <span className="inline-block rounded-sm border border-[#D9DDD4] bg-[#F5F5EF] px-2.5 py-1 text-[0.75rem] font-semibold text-[#101311]">
+                      {col.stage}
                     </span>
                   </div>
-                  <div className="lg:col-span-5 text-[0.9375rem] text-[#3D453D] leading-relaxed">
-                    {row.notes}
+                  <div className="space-y-5">
+                    {col.items.map((item) => (
+                      <div key={item.title} className="space-y-1.5">
+                        <h3 className="text-[1rem] font-semibold text-[#101311]">{item.title}</h3>
+                        <p className="text-[0.875rem] leading-relaxed text-[#3D453D] m-0">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
+              </Reveal>
+            ))}
           </div>
 
-          <div className="pt-4 flex flex-wrap items-center gap-4">
-            <Link to="/contact" className="bc-btn bc-btn-dark">
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+            <Link to="/contact" className="bc-btn bc-btn-dark w-full sm:w-auto">
               <span>Request early access</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={16} className="bc-btn-arrow" aria-hidden="true" />
             </Link>
-            <Link to="/how-it-works" className="bc-btn bc-btn-outline-dark">
-              Explore how it works
+            <Link to="/how-it-works" className="bc-btn bc-btn-outline-dark w-full sm:w-auto">
+              See how a shift works
             </Link>
           </div>
         </div>

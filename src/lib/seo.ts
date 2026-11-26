@@ -12,49 +12,49 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: "/",
     title: "Black Carapace — Connected Security Operations",
     description:
-      "Discover Black Carapace, a connected security operations platform designed to bring greater visibility, coordination and accountability to residential estates and private security teams.",
+      "Connect field guards, supervisors and estate managers in one system — bringing clearer visibility, patrol accountability and calmer coordination to private security.",
     ogType: "website",
   },
   "/platform": {
     path: "/platform",
     title: "Platform — Black Carapace",
     description:
-      "Explore how Black Carapace connects Guard mobile workflows, Supervisor oversight, estate administration and transparent operational evidence.",
+      "See how the Guard mobile app, Supervisor web portal, estate setup and planned resident updates connect in one security operations platform.",
     ogType: "website",
   },
   "/solutions": {
     path: "/solutions",
     title: "Solutions — Black Carapace",
     description:
-      "Built for residential estates, private security companies and property managers seeking calmer coordination and durable operational records.",
+      "Built for residential estates, private security companies and property managers seeking calmer coordination and verifiable daily records.",
     ogType: "website",
   },
   "/how-it-works": {
     path: "/how-it-works",
     title: "How It Works — Black Carapace",
     description:
-      "From configuring estate waypoints and assigning shifts to offline-first field execution and authorized evidence review.",
+      "Four practical stages — configure, assign, operate and review — connecting field patrols with authorized oversight.",
     ogType: "website",
   },
   "/about": {
     path: "/about",
     title: "About — Black Carapace",
     description:
-      "Our mission, vision and principles for building human-first technology that supports private security personnel and estate communities.",
+      "Our mission, vision and principles for building practical technology that supports the people who protect communities.",
     ogType: "website",
   },
   "/contact": {
     path: "/contact",
     title: "Get in Touch — Black Carapace",
     description:
-      "Request early access or start a conversation about piloting Black Carapace for your residential estate or private security operation.",
+      "Start a conversation about piloting Black Carapace for your residential estate, security company or property management team.",
     ogType: "website",
   },
   "/privacy": {
     path: "/privacy",
     title: "Privacy Information — Black Carapace",
     description:
-      "Pre-release privacy information for the Black Carapace public website and early-access enquiries.",
+      "How the Black Carapace pre-release public website handles visitor information.",
     ogType: "website",
   },
 };
@@ -96,7 +96,7 @@ export function buildHeadTags(pathname: string): string {
       applicationCategory: "SecurityApplication",
       operatingSystem: "Android, iOS, Web",
       description:
-        "Security operations platform connecting Guard duty workflows, Supervisor oversight, estate configuration and accountable patrol evidence.",
+        "Security operations platform connecting field guard workflows, supervisor oversight, estate setup and verifiable patrol records.",
     },
   ];
 
@@ -105,6 +105,11 @@ export function buildHeadTags(pathname: string): string {
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="bc-prerender-route" content="${escapeHtml(meta.path)}" />`,
     `<meta name="robots" content="${robots}" />`,
+    ...(meta.path === "/"
+      ? [
+          `<link rel="preload" as="image" href="/images/hero-estate-dusk-800.webp" imagesrcset="/images/hero-estate-dusk-480.webp 480w, /images/hero-estate-dusk-800.webp 800w, /images/hero-estate-dusk.webp 1600w" imagesizes="(min-width: 1024px) 48vw, calc(100vw - 40px)" fetchpriority="high" />`,
+        ]
+      : []),
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:type" content="${meta.ogType ?? "website"}" />`,

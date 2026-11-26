@@ -14,9 +14,9 @@ export function Footer() {
         color: "var(--bc-ink-light)",
       }}
     >
-      <div className="bc-container py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="md:col-span-5 space-y-5">
+      <div className="bc-container py-14 md:py-18">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center" aria-label="Black Carapace homepage">
               <BrandMark tone="dark" />
             </Link>
@@ -24,15 +24,14 @@ export function Footer() {
               Black Carapace — Technology for more accountable security operations.
             </p>
             <p className="max-w-sm text-[0.8125rem] leading-relaxed text-[#9DA699]">
-              Currently under active engineering development. Early-access enquiries are open for
-              prospective estate and security partners.
+              Active development · Early-access enquiries open.
             </p>
           </div>
 
           <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
-              <h2 className="bc-eyebrow text-[#9DA699] mb-4">Platform</h2>
-              <ul className="space-y-1 text-[0.9375rem]">
+              <h2 className="bc-eyebrow text-[#9DA699] mb-3.5">Platform</h2>
+              <ul className="space-y-0.5 text-[0.9375rem]">
                 <li>
                   <Link
                     to="/platform"
@@ -54,15 +53,15 @@ export function Footer() {
                     to="/platform#development-status"
                     className="inline-flex min-h-[44px] items-center text-[#F5F5EF] hover:text-[#B5CF84] transition-colors duration-150"
                   >
-                    Development status
+                    Where development stands
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="bc-eyebrow text-[#9DA699] mb-4">Solutions</h2>
-              <ul className="space-y-1 text-[0.9375rem]">
+              <h2 className="bc-eyebrow text-[#9DA699] mb-3.5">Solutions</h2>
+              <ul className="space-y-0.5 text-[0.9375rem]">
                 <li>
                   <Link
                     to="/solutions#residential-estates"
@@ -76,7 +75,7 @@ export function Footer() {
                     to="/solutions#security-companies"
                     className="inline-flex min-h-[44px] items-center text-[#F5F5EF] hover:text-[#B5CF84] transition-colors duration-150"
                   >
-                    Private security firms
+                    Private security companies
                   </Link>
                 </li>
                 <li>
@@ -91,8 +90,8 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="bc-eyebrow text-[#9DA699] mb-4">Company</h2>
-              <ul className="space-y-1 text-[0.9375rem]">
+              <h2 className="bc-eyebrow text-[#9DA699] mb-3.5">Company</h2>
+              <ul className="space-y-0.5 text-[0.9375rem]">
                 <li>
                   <Link
                     to="/about"
@@ -135,14 +134,12 @@ export function Footer() {
         </div>
 
         <div
-          className="mt-14 pt-8 border-t flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[0.8125rem] text-[#9DA699]"
+          className="mt-12 pt-7 border-t flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[0.8125rem] text-[#9DA699]"
           style={{ borderColor: "var(--bc-border-dark)" }}
         >
+          <p className="m-0">&copy; {currentYear} Black Carapace. All rights reserved.</p>
           <p className="m-0">
-            &copy; {currentYear} Black Carapace. All rights reserved.
-          </p>
-          <p className="m-0">
-            Public marketing preview — separate from the authenticated Web Command environment.
+            Public marketing site — separate from the authenticated operational platform.
           </p>
         </div>
       </div>

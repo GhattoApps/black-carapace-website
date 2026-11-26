@@ -3,10 +3,12 @@
 
 @layer base {
   html {
+    color-scheme: light;
     background-color: var(--bc-ivory);
     color: var(--bc-ink-dark);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 20px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -26,6 +28,7 @@
     font-size: 1rem;
     line-height: 1.65;
     overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(16, 19, 17, 0.08);
   }
 
   ::selection {
@@ -128,7 +131,7 @@
   top: 1rem;
 }
 
-/* Explicit transition rules (never transition: all) */
+/* Tactile, explicit transition buttons (never transition: all) */
 .bc-btn {
   display: inline-flex;
   align-items: center;
@@ -150,8 +153,27 @@
     transform var(--dur-hover) var(--ease-out);
 }
 
+.bc-btn-sm {
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.875rem;
+}
+
 .bc-btn:active {
-  transform: translateY(1px) scale(0.99);
+  transform: translateY(1px) scale(0.985);
+}
+
+.bc-btn:disabled:active {
+  transform: none;
+}
+
+.bc-btn-arrow {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.bc-btn:hover .bc-btn-arrow,
+.group:hover .bc-btn-arrow {
+  transform: translateX(3px);
 }
 
 .bc-btn-signal {
@@ -177,21 +199,22 @@
   border-color: var(--bc-graphite);
 }
 
+/* WCAG 2.2 SC 1.4.11 >= 3.0:1 borders on outline controls */
 .bc-btn-outline-light {
   background-color: transparent;
   color: var(--bc-ivory);
-  border: 1px solid rgba(245, 245, 239, 0.32);
+  border: 1px solid rgba(245, 245, 239, 0.42);
 }
 
 .bc-btn-outline-light:hover {
   background-color: rgba(245, 245, 239, 0.08);
-  border-color: rgba(245, 245, 239, 0.58);
+  border-color: rgba(245, 245, 239, 0.68);
 }
 
 .bc-btn-outline-dark {
   background-color: transparent;
   color: var(--bc-ink-dark);
-  border: 1px solid rgba(16, 19, 17, 0.28);
+  border: 1px solid rgba(16, 19, 17, 0.45);
 }
 
 .bc-btn-outline-dark:hover {
@@ -199,9 +222,103 @@
   border-color: var(--bc-ink-dark);
 }
 
+/* Pure CSS Interruptible Motion Primitives */
+.bc-drawer-backdrop {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.bc-drawer-backdrop[data-state="open"] {
+  opacity: 1;
+}
+
+.bc-drawer-backdrop[data-state="closing"] {
+  opacity: 0;
+  transition: opacity 120ms var(--ease-in);
+}
+
+.bc-drawer-panel {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(0.985);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.bc-drawer-panel[data-state="open"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.bc-drawer-panel[data-state="closing"] {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0) scale(0.99);
+  transition:
+    opacity 130ms var(--ease-in),
+    transform 130ms var(--ease-in);
+}
+
+@keyframes bc-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bc-panel-enter {
+  animation: bc-panel-in 170ms var(--ease-out) both;
+}
+
+@keyframes bc-patrol-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bc-patrol-route {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: bc-patrol-trace 850ms var(--ease-out) 120ms forwards;
+}
+
+@keyframes bc-waypoint-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bc-waypoint-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bc-waypoint-in 260ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .bc-patrol-route {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .bc-waypoint-node,
+  .bc-panel-enter {
+    animation: none;
   }
 
   *,

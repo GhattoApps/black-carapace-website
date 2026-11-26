@@ -6,9 +6,34 @@ interface RevealProps {
   delay?: number;
 }
 
+type RevealCallback = () => void;
+
+const observerCallbacks = new WeakMap<Element, RevealCallback>();
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+            const cb = observerCallbacks.get(entry.target);
+            if (cb) {
+              cb();
+              observerCallbacks.delete(entry.target);
+            }
+            sharedObserver?.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px 90px 0px", threshold: 0.01 },
+    );
+  }
+  return sharedObserver;
+}
+
 /**
- * Restrained scroll reveal that keeps SSR and initial hydration 100% deterministic
- * and never leaves scrolled-past sections hidden.
+ * Shared-observer scroll reveal with zero hydration mismatch and zero layout thrash.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,50 +43,36 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const rect = el.getBoundingClientRect();
-    // Elements already in or above the viewport stay immediately visible.
-    if (rect.top <= window.innerHeight * 0.95) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    setHidden(true);
+    let rafId = 0;
+    let observed = false;
 
-    const reveal = () => setHidden(false);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
-            reveal();
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
-    );
-
-    observer.observe(el);
-
-    const onScroll = () => {
-      const currentRect = el.getBoundingClientRect();
-      if (currentRect.top <= window.innerHeight * 1.05) {
-        reveal();
-        observer.disconnect();
-        window.removeEventListener("scroll", onScroll);
+    rafId = window.requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.96) {
+        return;
       }
-    };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+      setHidden(true);
+      const observer = getSharedObserver();
+      observerCallbacks.set(el, () => setHidden(false));
+      observer.observe(el);
+      observed = true;
+    });
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rafId);
+      if (observed) {
+        observerCallbacks.delete(el);
+        sharedObserver?.unobserve(el);
+      }
     };
   }, []);
+
+  const clampedDelay = Math.min(delay, 0.18);
 
   return (
     <div
@@ -71,13 +82,13 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
         hidden
           ? {
               opacity: 0,
-              transform: "translate3d(0, 12px, 0)",
-              transition: `opacity 300ms cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(delay, 0.2)}s, transform 300ms cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(delay, 0.2)}s`,
+              transform: "translate3d(0, 10px, 0)",
+              transition: `opacity 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s, transform 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s`,
             }
           : {
               opacity: 1,
               transform: "translate3d(0, 0, 0)",
-              transition: `opacity 300ms cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(delay, 0.2)}s, transform 300ms cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(delay, 0.2)}s`,
+              transition: `opacity 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s, transform 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s`,
             }
       }
     >

@@ -4,130 +4,143 @@ import { Reveal } from "@/components/Reveal";
 
 const PRINCIPLES = [
   {
+    number: "01",
     title: "People first",
-    body: "Software should support the judgment, dignity and safety of security personnel — never trap them behind rigid rules or expose them to unnecessary risk.",
+    body: "Software should support guards' judgment, dignity and safety — never trap them in rigid rules or put them at risk.",
   },
   {
+    number: "02",
     title: "Accountability with fairness",
-    body: "Reliable operational records protect honest Guards from unfair blame just as much as they give estate management clarity on shift execution.",
+    body: "Accurate shift records protect honest guards from unfair blame while giving managers clear visibility.",
   },
   {
+    number: "03",
     title: "Practical innovation",
-    body: "Every workflow is shaped around real working conditions: night shifts, intermittent cellular data, everyday smartphones and clear escalation.",
+    body: "Every screen is built for real conditions: night patrols, patchy cellular signal, everyday phones and fast escalation.",
   },
   {
+    number: "04",
     title: "Privacy by design",
-    body: "Access is scoped to each role and estate. Sensitive operational records, personal details and resident views are strictly separated.",
+    body: "Access stays strictly scoped to each role and estate. Operational logs, staff HR files and resident views stay separate.",
   },
   {
+    number: "05",
     title: "Continuous improvement",
-    body: "Black Carapace is being built carefully through phased engineering milestones, hardware testing and transparent iteration rather than rushed claims.",
+    body: "We build carefully through phased testing and open milestones rather than rushing or overpromising.",
   },
 ];
 
 export function AboutPage() {
   return (
     <>
-      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-24 border-b border-[rgba(245,245,239,0.12)]">
+      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-22 border-b border-[rgba(245,245,239,0.12)]">
         <div className="bc-container max-w-4xl">
           <p className="bc-eyebrow text-[#B5CF84] m-0">ABOUT BLACK CARAPACE</p>
-          <h1 className="mt-4 text-[2.25rem] sm:text-[3.1rem] font-semibold leading-[1.1] text-[#F5F5EF]">
-            Building a better standard for everyday security.
+          <h1 className="mt-4 text-[2.15rem] sm:text-[3rem] font-semibold leading-[1.09] text-[#F5F5EF]">
+            Built for the people who keep communities safe.
           </h1>
         </div>
       </section>
 
-      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-24">
-        <div className="bc-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-6 space-y-5 text-[1.0625rem] leading-relaxed text-[#232923]">
-            <p className="m-0">
-              Black Carapace was conceived around a simple observation: the people responsible for
-              protecting our communities deserve better tools.
+      {/* Editorial Manifesto + Guard Dusk Photography */}
+      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-22">
+        <div className="bc-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="pb-6 border-b border-[#D9DDD4] text-[1.3125rem] sm:text-[1.5rem] font-medium leading-[1.35] text-[#101311] m-0">
+              Black Carapace started with a simple observation: the people responsible for
+              protecting residential communities deserve better tools.
             </p>
-            <p className="m-0">
-              Private security operations are essential to everyday life, yet the systems
-              supporting them often remain fragmented, manual and difficult to coordinate.
-            </p>
-            <p className="m-0">
-              We believe security can be more organized, transparent and accountable without losing
-              sight of the people who make it possible.
-            </p>
-            <p className="m-0">
-              Our goal is to build technology that supports security personnel, empowers management
-              teams and contributes to more confidently managed communities.
-            </p>
+            <div className="max-w-[65ch] space-y-4 text-[1rem] leading-relaxed text-[#3D453D]">
+              <p className="m-0">
+                Private security is essential to daily life, yet most teams still work with paper
+                logbooks, manual reports and fragmented tools.
+              </p>
+              <p className="m-0">
+                We are building software that brings structure and clarity to everyday operations —
+                supporting field guards, empowering supervisors and giving communities greater
+                assurance.
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF]">
+            <figure className="m-0 overflow-hidden rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF]">
               <img
                 src="/images/field-guard-dusk.webp"
+                srcSet="/images/field-guard-dusk-800.webp 800w, /images/field-guard-dusk.webp 1400w"
+                sizes="(min-width: 1024px) 48vw, calc(100vw - 40px)"
                 alt="Nigerian security guard walking along a quiet, warmly lit residential estate pathway at dusk"
                 width={1400}
                 height={933}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="w-full h-auto aspect-[3/2] object-cover block"
               />
-            </div>
+              <figcaption className="border-t border-[#D9DDD4] px-5 py-3 text-[0.8125rem] text-[#3D453D]">
+                Designed around real operational conditions: night shifts, intermittent signal and
+                human accountability.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section className="surface-light bg-[#FFFFFF] text-[#101311] py-16 md:py-24 border-t border-[#D9DDD4]">
-        <div className="bc-container grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
-          <Reveal>
-            <div className="border-t-2 border-[#101311] pt-6 space-y-3">
-              <p className="bc-eyebrow text-[#3D453D] m-0">OUR MISSION</p>
-              <h2 className="text-[1.625rem] font-semibold leading-snug text-[#101311]">
+      {/* Balanced Asymmetric Mission & Vision */}
+      <section className="surface-light bg-[#FFFFFF] text-[#101311] py-16 md:py-22 border-t border-[#D9DDD4]">
+        <div className="bc-container grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          <Reveal className="md:col-span-5 h-full">
+            <div className="h-full rounded-[8px] bg-[#101311] p-7 sm:p-9 text-[#F5F5EF] flex flex-col justify-between space-y-4">
+              <p className="bc-eyebrow text-[#B5CF84] m-0">OUR MISSION</p>
+              <h2 className="text-[1.5rem] sm:text-[1.75rem] font-semibold leading-snug text-[#F5F5EF]">
                 To make private security operations more connected, accountable and dependable.
               </h2>
             </div>
           </Reveal>
 
-          <Reveal delay={0.05}>
-            <div className="border-t-2 border-[#232923] pt-6 space-y-3">
+          <Reveal delay={0.04} className="md:col-span-7 h-full">
+            <div className="h-full rounded-[8px] border border-[#D9DDD4] bg-[#F5F5EF] p-7 sm:p-9 flex flex-col justify-between space-y-4">
               <p className="bc-eyebrow text-[#3D453D] m-0">OUR VISION</p>
-              <h2 className="text-[1.625rem] font-semibold leading-snug text-[#101311]">
-                A future where the places people live and work are protected by better-coordinated
-                teams, clearer information and responsible technology.
+              <h2 className="text-[1.5rem] sm:text-[1.75rem] font-semibold leading-snug text-[#101311]">
+                Communities protected by well-coordinated teams, reliable records and technology
+                that respects people.
               </h2>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-24 border-t border-[#D9DDD4]">
-        <div className="bc-container space-y-10">
-          <Reveal>
-            <div className="max-w-2xl">
+      {/* 4/8 Principles Split */}
+      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-22 border-t border-[#D9DDD4]">
+        <div className="bc-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-[104px] space-y-5">
+            <div>
               <p className="bc-eyebrow text-[#3D453D] m-0">OUR PRINCIPLES</p>
-              <h2 className="mt-3 text-[2rem] font-semibold text-[#101311]">
+              <h2 className="mt-3 text-[1.9rem] sm:text-[2.2rem] font-semibold text-[#101311]">
                 How we build Black Carapace
               </h2>
             </div>
-          </Reveal>
+            <Link to="/contact" className="bc-btn bc-btn-dark inline-flex">
+              <span>Request early access</span>
+              <ArrowRight size={16} className="bc-btn-arrow" aria-hidden="true" />
+            </Link>
+          </div>
 
-          <div className="divide-y divide-[#D9DDD4] border-y border-[#D9DDD4]">
+          <div className="lg:col-span-8 divide-y divide-[#D9DDD4] border-y border-[#D9DDD4]">
             {PRINCIPLES.map((item) => (
               <Reveal key={item.title}>
-                <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
-                  <h3 className="md:col-span-4 text-[1.125rem] font-semibold text-[#101311]">
-                    {item.title}
-                  </h3>
-                  <p className="md:col-span-8 text-[0.9375rem] leading-relaxed text-[#3D453D] m-0">
+                <div className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                  <div className="sm:col-span-5 flex items-baseline gap-3">
+                    <span className="bc-tabular text-[0.8125rem] font-semibold text-[#555F55]">
+                      {item.number}
+                    </span>
+                    <h3 className="text-[1.125rem] font-semibold text-[#101311]">{item.title}</h3>
+                  </div>
+                  <p className="sm:col-span-7 text-[0.9375rem] leading-relaxed text-[#3D453D] m-0">
                     {item.body}
                   </p>
                 </div>
               </Reveal>
             ))}
-          </div>
-
-          <div className="pt-4">
-            <Link to="/contact" className="bc-btn bc-btn-dark">
-              <span>Get in touch</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </section>

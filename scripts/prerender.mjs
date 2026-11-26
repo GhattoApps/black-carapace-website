@@ -3,6 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const DIST_DIR = path.resolve(process.cwd(), "dist");
+const ASSETS_DIR = path.join(DIST_DIR, "assets");
 const SSR_ENTRY = path.resolve(process.cwd(), "dist-ssr/entry-server.js");
 const TEMPLATE_PATH = path.join(DIST_DIR, "index.html");
 
@@ -16,13 +17,28 @@ const ROUTES = [
   "/privacy",
 ];
 
+// Find critical above-the-fold latin woff2 fonts emitted by Vite for <head> preload
+const emittedAssets = fs.existsSync(ASSETS_DIR) ? fs.readdirSync(ASSETS_DIR) : [];
+const criticalFonts = emittedAssets
+  .filter(
+    (name) =>
+      name.endsWith(".woff2") &&
+      (name.startsWith("manrope-latin-600-normal-") || name.startsWith("inter-latin-400-normal-")),
+  )
+  .map(
+    (name) =>
+      `<link rel="preload" as="font" type="font/woff2" href="/assets/${name}" crossorigin />`,
+  )
+  .join("\n    ");
+
 const template = fs.readFileSync(TEMPLATE_PATH, "utf-8");
 const { render } = await import(pathToFileURL(SSR_ENTRY).href);
 
 for (const route of ROUTES) {
   const { html, head } = render(route);
+  const fullHead = criticalFonts ? `${criticalFonts}\n    ${head}` : head;
   const pageHtml = template
-    .replace("<!--app-head-->", head)
+    .replace("<!--app-head-->", fullHead)
     .replace("<!--app-html-->", html);
 
   const outPath =

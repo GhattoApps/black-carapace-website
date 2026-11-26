@@ -1,5 +1,5 @@
 import { type FormEvent, useRef, useState } from "react";
-import { Check, Copy, Info } from "lucide-react";
+import { Check, ChevronDown, Copy, LoaderCircle } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 
 interface FormValues {
@@ -23,18 +23,18 @@ const INITIAL_VALUES: FormValues = {
 };
 
 const ROLE_OPTIONS = [
-  "Residential estate / Residents association",
+  "Residential estate or committee",
   "Private security company",
   "Property or facility management",
-  "Technology or operational partner",
+  "Operations or technology partner",
   "Other",
 ];
 
 const ENQUIRY_OPTIONS = [
-  "Request early access",
-  "Pilot conversation",
-  "Security company partnership",
-  "General product enquiry",
+  "Early access",
+  "Site pilot discussion",
+  "Security provider partnership",
+  "General question",
 ];
 
 export function ContactForm() {
@@ -44,10 +44,11 @@ export function ContactForm() {
     | { kind: "idle" }
     | { kind: "submitting" }
     | { kind: "submitted" }
-    | { kind: "unconfigured" }
+    | { kind: "unconfigured"; summary: string }
     | { kind: "error"; message: string }
   >({ kind: "idle" });
   const [copied, setCopied] = useState(false);
+  const [liveNotice, setLiveNotice] = useState("");
 
   const formRef = useRef<HTMLFormElement>(null);
   const hasEndpoint = Boolean(siteConfig.contactEndpoint);
@@ -55,20 +56,20 @@ export function ContactForm() {
   function validate(data: FormValues): Partial<Record<keyof FormValues, string>> {
     const next: Partial<Record<keyof FormValues, string>> = {};
     if (!data.fullName.trim() || data.fullName.trim().length < 2) {
-      next.fullName = "Enter your full name.";
+      next.fullName = "Please enter your name.";
     }
     const email = data.workEmail.trim();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      next.workEmail = "Enter a valid work email address.";
+      next.workEmail = "Please enter a valid work email.";
     }
     if (!data.organization.trim()) {
-      next.organization = "Enter your estate, company or organization name.";
+      next.organization = "Please enter your estate or company name.";
     }
     if (!data.roleType) {
-      next.roleType = "Select your role or organization type.";
+      next.roleType = "Please choose an organization type.";
     }
     if (!data.enquiryType) {
-      next.enquiryType = "Select the nature of your enquiry.";
+      next.enquiryType = "Please choose an enquiry topic.";
     }
     return next;
   }
@@ -80,19 +81,39 @@ export function ContactForm() {
     el?.focus();
   }
 
+  function formatSummary(data: FormValues): string {
+    return [
+      "Black Carapace Enquiry Summary",
+      `Full name: ${data.fullName.trim()}`,
+      `Work email: ${data.workEmail.trim()}`,
+      `Estate or company: ${data.organization.trim()}`,
+      `Organization type: ${data.roleType}`,
+      `Topic: ${data.enquiryType}`,
+      data.message.trim() ? `Message: ${data.message.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setCopied(false);
 
     const nextErrors = validate(values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
+    const errorCount = Object.keys(nextErrors).length;
+    if (errorCount > 0) {
+      setLiveNotice(
+        `Please fix ${errorCount} ${errorCount === 1 ? "field" : "fields"} before continuing.`,
+      );
       focusFirstError(nextErrors);
       return;
     }
 
+    setLiveNotice("");
+
     if (!hasEndpoint) {
-      setStatus({ kind: "unconfigured" });
+      setStatus({ kind: "unconfigured", summary: formatSummary(values) });
       return;
     }
 
@@ -129,53 +150,36 @@ export function ContactForm() {
     } catch {
       setStatus({
         kind: "error",
-        message: "Unable to reach the enquiry service right now. Please check your connection and try again.",
+        message:
+          "Unable to reach the enquiry service right now. Please check your connection and try again.",
       });
     }
   }
 
   async function handleCopySummary() {
-    const summary = [
-      "Black Carapace Early-Access Enquiry",
-      `Full name: ${values.fullName.trim()}`,
-      `Work email: ${values.workEmail.trim()}`,
-      `Organization: ${values.organization.trim()}`,
-      `Role / organization type: ${values.roleType}`,
-      `Nature of enquiry: ${values.enquiryType}`,
-      values.message.trim() ? `Message: ${values.message.trim()}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
+    if (status.kind !== "unconfigured") return;
     try {
-      await navigator.clipboard.writeText(summary);
+      await navigator.clipboard.writeText(status.summary);
       setCopied(true);
+      setLiveNotice("Enquiry summary copied to clipboard.");
     } catch {
       setCopied(false);
+      setLiveNotice("Could not access clipboard.");
     }
   }
 
   const inputBase =
-    "w-full min-h-[48px] rounded-[4px] border bg-[#FFFFFF] px-3.5 py-2.5 text-[0.9375rem] text-[#101311] placeholder:text-[#6B7468] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#101311] focus-visible:outline-offset-2";
+    "w-full min-h-[48px] rounded-[4px] border bg-[#FFFFFF] px-3.5 py-2.5 text-[0.9375rem] text-[#101311] placeholder:text-[#6B7468] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#101311] focus-visible:outline-offset-2";
 
   return (
-    <div className="space-y-6">
-      {!hasEndpoint && (
-        <div
-          role="note"
-          className="flex items-start gap-3 rounded-[6px] border border-[#D9DDD4] bg-[#FFFFFF] p-4 text-[0.875rem] text-[#232923]"
-        >
-          <Info size={18} className="mt-0.5 shrink-0 text-[#232923]" aria-hidden="true" />
-          <div className="space-y-1">
-            <p className="font-semibold text-[#101311] m-0">
-              Direct online delivery is not configured in this preview environment.
-            </p>
-            <p className="text-[#3D453D] m-0">
-              Validating this form will check your details and let you copy a formatted enquiry summary. Direct submission activates once a verified production enquiry endpoint is configured.
-            </p>
-          </div>
-        </div>
-      )}
+    <div className="space-y-5">
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {liveNotice}
+      </div>
+
+      <p className="text-[0.8125rem] text-[#555F55] m-0">
+        All fields are required unless marked optional.
+      </p>
 
       <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Honeypot anti-spam field */}
@@ -195,14 +199,15 @@ export function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label htmlFor="fullName" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-              Full name <span className="text-[#555F55]">(required)</span>
+              Full name
             </label>
             <input
               id="fullName"
               name="fullName"
               type="text"
               autoComplete="name"
-              placeholder="Adaeze Okafor…"
+              aria-required="true"
+              placeholder="Adaeze Okafor"
               value={values.fullName}
               aria-invalid={Boolean(errors.fullName)}
               aria-describedby={errors.fullName ? "fullName-error" : undefined}
@@ -210,7 +215,7 @@ export function ContactForm() {
                 setValues((v) => ({ ...v, fullName: e.target.value }));
                 if (errors.fullName) setErrors((err) => ({ ...err, fullName: undefined }));
               }}
-              className={`${inputBase} ${errors.fullName ? "border-[#991B1B]" : "border-[#B9C0B3]"}`}
+              className={`${inputBase} ${errors.fullName ? "border-[#991B1B]" : "border-[#858E80]"}`}
             />
             {errors.fullName && (
               <p id="fullName-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
@@ -221,7 +226,7 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="workEmail" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-              Work email <span className="text-[#555F55]">(required)</span>
+              Work email
             </label>
             <input
               id="workEmail"
@@ -229,8 +234,9 @@ export function ContactForm() {
               type="email"
               inputMode="email"
               autoComplete="email"
+              aria-required="true"
               spellCheck={false}
-              placeholder="name@organization.com…"
+              placeholder="name@company.com"
               value={values.workEmail}
               aria-invalid={Boolean(errors.workEmail)}
               aria-describedby={errors.workEmail ? "workEmail-error" : undefined}
@@ -238,7 +244,7 @@ export function ContactForm() {
                 setValues((v) => ({ ...v, workEmail: e.target.value }));
                 if (errors.workEmail) setErrors((err) => ({ ...err, workEmail: undefined }));
               }}
-              className={`${inputBase} ${errors.workEmail ? "border-[#991B1B]" : "border-[#B9C0B3]"}`}
+              className={`${inputBase} ${errors.workEmail ? "border-[#991B1B]" : "border-[#858E80]"}`}
             />
             {errors.workEmail && (
               <p id="workEmail-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
@@ -250,14 +256,15 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="organization" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-            Organization or estate name <span className="text-[#555F55]">(required)</span>
+            Estate or company name
           </label>
           <input
             id="organization"
             name="organization"
             type="text"
             autoComplete="organization"
-            placeholder="Estate management committee or security company…"
+            aria-required="true"
+            placeholder="e.g. Oakridge Estate or Sentinel Security"
             value={values.organization}
             aria-invalid={Boolean(errors.organization)}
             aria-describedby={errors.organization ? "organization-error" : undefined}
@@ -265,7 +272,7 @@ export function ContactForm() {
               setValues((v) => ({ ...v, organization: e.target.value }));
               if (errors.organization) setErrors((err) => ({ ...err, organization: undefined }));
             }}
-            className={`${inputBase} ${errors.organization ? "border-[#991B1B]" : "border-[#B9C0B3]"}`}
+            className={`${inputBase} ${errors.organization ? "border-[#991B1B]" : "border-[#858E80]"}`}
           />
           {errors.organization && (
             <p id="organization-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
@@ -277,28 +284,40 @@ export function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label htmlFor="roleType" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-              Role or organization type <span className="text-[#555F55]">(required)</span>
+              Organization type
             </label>
-            <select
-              id="roleType"
-              name="roleType"
-              autoComplete="off"
-              value={values.roleType}
-              aria-invalid={Boolean(errors.roleType)}
-              aria-describedby={errors.roleType ? "roleType-error" : undefined}
-              onChange={(e) => {
-                setValues((v) => ({ ...v, roleType: e.target.value }));
-                if (errors.roleType) setErrors((err) => ({ ...err, roleType: undefined }));
-              }}
-              className={`${inputBase} ${errors.roleType ? "border-[#991B1B]" : "border-[#B9C0B3]"}`}
-            >
-              <option value="">Select organization type…</option>
-              {ROLE_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
+            <div className="relative">
+              <select
+                id="roleType"
+                name="roleType"
+                autoComplete="off"
+                aria-required="true"
+                value={values.roleType}
+                aria-invalid={Boolean(errors.roleType)}
+                aria-describedby={errors.roleType ? "roleType-error" : undefined}
+                onChange={(e) => {
+                  setValues((v) => ({ ...v, roleType: e.target.value }));
+                  if (errors.roleType) setErrors((err) => ({ ...err, roleType: undefined }));
+                }}
+                className={`${inputBase} appearance-none pr-10 [color-scheme:light] ${
+                  values.roleType ? "text-[#101311]" : "text-[#555F55]"
+                } ${errors.roleType ? "border-[#991B1B]" : "border-[#858E80]"}`}
+              >
+                <option value="" className="bg-[#FFFFFF] text-[#555F55]">
+                  Choose one…
                 </option>
-              ))}
-            </select>
+                {ROLE_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#101311]">
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#3D453D]"
+              />
+            </div>
             {errors.roleType && (
               <p id="roleType-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
                 {errors.roleType}
@@ -308,28 +327,40 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="enquiryType" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-              Nature of enquiry <span className="text-[#555F55]">(required)</span>
+              How can we help?
             </label>
-            <select
-              id="enquiryType"
-              name="enquiryType"
-              autoComplete="off"
-              value={values.enquiryType}
-              aria-invalid={Boolean(errors.enquiryType)}
-              aria-describedby={errors.enquiryType ? "enquiryType-error" : undefined}
-              onChange={(e) => {
-                setValues((v) => ({ ...v, enquiryType: e.target.value }));
-                if (errors.enquiryType) setErrors((err) => ({ ...err, enquiryType: undefined }));
-              }}
-              className={`${inputBase} ${errors.enquiryType ? "border-[#991B1B]" : "border-[#B9C0B3]"}`}
-            >
-              <option value="">Select enquiry topic…</option>
-              {ENQUIRY_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
+            <div className="relative">
+              <select
+                id="enquiryType"
+                name="enquiryType"
+                autoComplete="off"
+                aria-required="true"
+                value={values.enquiryType}
+                aria-invalid={Boolean(errors.enquiryType)}
+                aria-describedby={errors.enquiryType ? "enquiryType-error" : undefined}
+                onChange={(e) => {
+                  setValues((v) => ({ ...v, enquiryType: e.target.value }));
+                  if (errors.enquiryType) setErrors((err) => ({ ...err, enquiryType: undefined }));
+                }}
+                className={`${inputBase} appearance-none pr-10 [color-scheme:light] ${
+                  values.enquiryType ? "text-[#101311]" : "text-[#555F55]"
+                } ${errors.enquiryType ? "border-[#991B1B]" : "border-[#858E80]"}`}
+              >
+                <option value="" className="bg-[#FFFFFF] text-[#555F55]">
+                  Choose a topic…
                 </option>
-              ))}
-            </select>
+                {ENQUIRY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#101311]">
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#3D453D]"
+              />
+            </div>
             {errors.enquiryType && (
               <p id="enquiryType-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
                 {errors.enquiryType}
@@ -340,75 +371,101 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="message" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-            Optional message
+            Message <span className="font-normal text-[#555F55]">(optional)</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows={4}
             autoComplete="off"
-            placeholder="Share general context on your estate operations or goals — please omit guard records, resident personal details or site security procedures…"
+            placeholder="Tell us about your estate, number of sites or what you would like to improve…"
             value={values.message}
             onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
-            className={`${inputBase} min-h-[120px] border-[#B9C0B3] resize-y`}
+            className={`${inputBase} min-h-[120px] border-[#858E80] resize-y`}
           />
-          <p className="mt-1.5 text-[0.8125rem] text-[#555F55] m-0">
-            For safety and privacy, do not include Guard identities, resident details, biometric files or tactical gatehouse information.
-          </p>
         </div>
 
-        <div className="pt-2 flex flex-wrap items-center gap-4">
+        <div className="pt-1 space-y-2.5">
           <button
             type="submit"
             disabled={status.kind === "submitting"}
-            className="bc-btn bc-btn-dark disabled:opacity-60"
+            aria-busy={status.kind === "submitting"}
+            className="bc-btn bc-btn-dark w-full sm:w-auto disabled:opacity-65"
           >
-            {status.kind === "submitting"
-              ? "Sending enquiry…"
-              : hasEndpoint
-                ? "Submit enquiry"
-                : "Validate & prepare enquiry"}
+            {status.kind === "submitting" && (
+              <LoaderCircle size={16} className="motion-safe:animate-spin" aria-hidden="true" />
+            )}
+            <span>
+              {status.kind === "submitting"
+                ? "Sending…"
+                : hasEndpoint
+                  ? "Send enquiry"
+                  : "Prepare enquiry summary"}
+            </span>
           </button>
+
+          {!hasEndpoint && status.kind !== "unconfigured" && (
+            <p className="text-[0.8125rem] text-[#555F55] m-0">
+              Pre-release preview: checks your details locally and prepares a copyable summary
+              (online delivery opens once configured).
+            </p>
+          )}
         </div>
 
-        <div aria-live="polite" className="space-y-3">
-          {status.kind === "submitted" && (
-            <div className="flex items-start gap-3 rounded-[6px] border border-[#232923] bg-[#FFFFFF] p-4 text-[0.9375rem] text-[#101311]">
-              <Check size={18} className="mt-0.5 shrink-0 text-[#232923]" aria-hidden="true" />
-              <div>
-                <p className="font-semibold m-0">Enquiry received.</p>
-                <p className="mt-1 text-[0.875rem] text-[#3D453D] m-0">
-                  Thank you for contacting Black Carapace. Your enquiry has been recorded by the configured service.
-                </p>
-              </div>
+        {status.kind === "submitted" && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-start gap-3 rounded-[6px] border border-[#232923] bg-[#F5F5EF] p-4 text-[0.9375rem] text-[#101311]"
+          >
+            <Check size={18} className="mt-0.5 shrink-0 text-[#232923]" aria-hidden="true" />
+            <div>
+              <p className="font-semibold m-0">Enquiry received.</p>
+              <p className="mt-1 text-[0.875rem] text-[#3D453D] m-0">
+                Thank you for contacting Black Carapace. Your enquiry has been recorded by the
+                configured service.
+              </p>
             </div>
-          )}
+          </div>
+        )}
 
-          {status.kind === "unconfigured" && (
-            <div className="rounded-[6px] border border-[#232923] bg-[#FFFFFF] p-4 space-y-3">
+        {status.kind === "unconfigured" && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-[6px] border border-[#232923] bg-[#F5F5EF] p-5 space-y-3.5"
+          >
+            <div className="space-y-1">
               <p className="text-[0.9375rem] font-semibold text-[#101311] m-0">
-                Online enquiry delivery is currently unavailable.
+                Enquiry summary ready (not sent automatically)
               </p>
               <p className="text-[0.875rem] text-[#3D453D] m-0">
-                This website preview does not yet have an active submission destination configured, so your enquiry was not transmitted. You may copy the validated summary below for your records.
+                Online form delivery is not active on this pre-release preview yet, so nothing was
+                transmitted. Copy your formatted summary below for your records.
               </p>
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                className="bc-btn bc-btn-outline-dark !min-h-[44px] !text-[0.875rem]"
-              >
-                <Copy size={16} aria-hidden="true" />
-                <span>{copied ? "Copied formatted enquiry" : "Copy formatted enquiry"}</span>
-              </button>
             </div>
-          )}
+            <pre className="whitespace-pre-wrap rounded-[4px] border border-[#D9DDD4] bg-[#FFFFFF] p-3.5 text-[0.8125rem] font-sans text-[#101311] m-0">
+              {status.summary}
+            </pre>
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="bc-btn bc-btn-outline-dark bc-btn-sm"
+            >
+              <Copy size={15} aria-hidden="true" />
+              <span>{copied ? "Copied to clipboard" : "Copy summary"}</span>
+            </button>
+          </div>
+        )}
 
-          {status.kind === "error" && (
-            <div className="rounded-[6px] border border-[#991B1B] bg-[#FFFFFF] p-4 text-[0.875rem] text-[#991B1B]">
-              {status.message}
-            </div>
-          )}
-        </div>
+        {status.kind === "error" && (
+          <div
+            role="alert"
+            className="rounded-[6px] border border-[#991B1B] bg-[#FFFFFF] p-4 text-[0.875rem] text-[#991B1B]"
+          >
+            {status.message}
+          </div>
+        )}
       </form>
     </div>
   );

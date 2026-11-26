@@ -10,66 +10,89 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const JOBS = [
   {
     src: "hero_estate_dusk_1795723623972.jpg",
-    out: "hero-estate-dusk.webp",
+    base: "hero-estate-dusk",
     width: 1600,
     height: 900,
-    format: "webp",
+    mobileWidth: 800,
+    mobileHeight: 450,
     quality: 84,
   },
   {
     src: "challenge_gatehouse_1795723624398.jpg",
-    out: "challenge-gatehouse.webp",
+    base: "challenge-gatehouse",
     width: 1200,
     height: 900,
-    format: "webp",
+    mobileWidth: 800,
+    mobileHeight: 600,
     quality: 82,
   },
   {
     src: "who_residential_estate_1795723626644.jpg",
-    out: "who-residential-estate.webp",
+    base: "who-residential-estate",
     width: 1200,
     height: 800,
-    format: "webp",
+    mobileWidth: 800,
+    mobileHeight: 533,
     quality: 82,
   },
   {
     src: "who_security_supervisor_v2_1795723653767.jpg",
-    out: "who-security-supervisor.webp",
+    base: "who-security-supervisor",
     width: 1200,
     height: 800,
-    format: "webp",
+    mobileWidth: 800,
+    mobileHeight: 533,
     quality: 82,
   },
   {
     src: "who_facility_gatehouse_1795723627264.jpg",
-    out: "who-facility-gatehouse.webp",
+    base: "who-facility-gatehouse",
     width: 1200,
     height: 800,
-    format: "webp",
+    mobileWidth: 800,
+    mobileHeight: 533,
     quality: 82,
   },
   {
     src: "field_guard_dusk_1795723629236.jpg",
-    out: "field-guard-dusk.webp",
+    base: "field-guard-dusk",
     width: 1400,
     height: 933,
-    format: "webp",
+    mobileWidth: 800,
+    mobileHeight: 533,
     quality: 84,
   },
 ];
 
 for (const job of JOBS) {
   const inputPath = path.join(ARTIFACT_DIR, job.src);
-  const outputPath = path.join(OUT_DIR, job.out);
+  const fullPath = path.join(OUT_DIR, `${job.base}.webp`);
+  const mobilePath = path.join(OUT_DIR, `${job.base}-800.webp`);
+
   await sharp(inputPath)
     .resize(job.width, job.height, { fit: "cover", position: "centre" })
     .webp({ quality: job.quality })
-    .toFile(outputPath);
-  const stats = fs.statSync(outputPath);
-  console.log(`Generated ${job.out} (${job.width}x${job.height}) - ${Math.round(stats.size / 1024)} KB`);
+    .toFile(fullPath);
+
+  await sharp(inputPath)
+    .resize(job.mobileWidth, job.mobileHeight, { fit: "cover", position: "centre" })
+    .webp({ quality: Math.max(78, job.quality - 2) })
+    .toFile(mobilePath);
+
+  if (job.base === "hero-estate-dusk") {
+    const smallPath = path.join(OUT_DIR, `${job.base}-480.webp`);
+    await sharp(inputPath)
+      .resize(480, 270, { fit: "cover", position: "centre" })
+      .webp({ quality: 80 })
+      .toFile(smallPath);
+  }
+
+  const fullKb = Math.round(fs.statSync(fullPath).size / 1024);
+  const mobKb = Math.round(fs.statSync(mobilePath).size / 1024);
+  console.log(`Generated ${job.base}.webp (${fullKb} KB) & ${job.base}-800.webp (${mobKb} KB)`);
 }
 
-// Composite clean Open Graph image (1200x630 PNG) with brand wordmark & tagline
+// Composite compressed Open Graph image (1200x630 PNG)
 const ogBasePath = path.join(ARTIFACT_DIR, "og_base_v2_1795723651874.jpg");
 const ogOverlaySvg = Buffer.from(`
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
@@ -90,7 +113,7 @@ const ogOutPath = path.join(OUT_DIR, "og-image.png");
 await sharp(ogBasePath)
   .resize(1200, 630, { fit: "cover", position: "centre" })
   .composite([{ input: ogOverlaySvg, top: 0, left: 0 }])
-  .png({ compressionLevel: 9 })
+  .png({ compressionLevel: 9, palette: true, quality: 85 })
   .toFile(ogOutPath);
 
 const ogStats = fs.statSync(ogOutPath);
