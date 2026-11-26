@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bc-ivory);
+    color: var(--bc-ink-dark);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bc-ivory);
+    color: var(--bc-ink-dark);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--bc-signal);
+    color: var(--bc-black);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-height) + 24px);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bc-signal);
+    outline-offset: 3px;
+  }
+
+  .surface-light :focus-visible {
+    outline-color: var(--bc-black);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bc-ivory);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #b6bcb0;
+    border: 2px solid var(--bc-ivory);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--bc-graphite);
+  }
+}
+
+.bc-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.bc-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.bc-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--bc-signal);
+  color: var(--bc-black);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top var(--dur-hover) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Explicit transition rules (never transition: all) */
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    transform var(--dur-hover) var(--ease-out);
+}
+
+.bc-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.bc-btn-signal {
+  background-color: var(--bc-signal);
+  color: var(--bc-black);
+  border: 1px solid var(--bc-signal);
+  font-weight: 600;
+}
+
+.bc-btn-signal:hover {
+  background-color: var(--bc-signal-hover);
+  border-color: var(--bc-signal-hover);
+}
+
+.bc-btn-dark {
+  background-color: var(--bc-black);
+  color: var(--bc-ivory);
+  border: 1px solid var(--bc-black);
+}
+
+.bc-btn-dark:hover {
+  background-color: var(--bc-graphite);
+  border-color: var(--bc-graphite);
+}
+
+.bc-btn-outline-light {
+  background-color: transparent;
+  color: var(--bc-ivory);
+  border: 1px solid rgba(245, 245, 239, 0.32);
+}
+
+.bc-btn-outline-light:hover {
+  background-color: rgba(245, 245, 239, 0.08);
+  border-color: rgba(245, 245, 239, 0.58);
+}
+
+.bc-btn-outline-dark {
+  background-color: transparent;
+  color: var(--bc-ink-dark);
+  border: 1px solid rgba(16, 19, 17, 0.28);
+}
+
+.bc-btn-outline-dark:hover {
+  background-color: rgba(16, 19, 17, 0.05);
+  border-color: var(--bc-ink-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
