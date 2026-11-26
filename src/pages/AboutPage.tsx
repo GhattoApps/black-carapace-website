@@ -33,10 +33,10 @@ const PRINCIPLES = [
 export function AboutPage() {
   return (
     <>
-      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-22 border-b border-[rgba(245,245,239,0.12)]">
+      <section className="bg-[#101311] text-[#F5F5EF] py-18 md:py-26 border-b border-[rgba(245,245,239,0.12)]">
         <div className="bc-container max-w-4xl">
           <p className="bc-eyebrow text-[#B5CF84] m-0">ABOUT BLACK CARAPACE</p>
-          <h1 className="mt-4 text-[2.15rem] sm:text-[3rem] font-semibold leading-[1.09] text-[#F5F5EF]">
+          <h1 className="mt-4 text-[2.2rem] sm:text-[3.1rem] font-semibold leading-[1.08] text-[#F5F5EF]">
             Built for the people who keep communities safe.
           </h1>
         </div>
@@ -67,14 +67,14 @@ export function AboutPage() {
             <figure className="m-0 overflow-hidden rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF]">
               <img
                 src="/images/field-guard-dusk.webp"
-                srcSet="/images/field-guard-dusk-800.webp 800w, /images/field-guard-dusk.webp 1400w"
+                srcSet="/images/field-guard-dusk-800.webp 800w, /images/field-guard-dusk.webp 1200w"
                 sizes="(min-width: 1024px) 48vw, calc(100vw - 40px)"
-                alt="Nigerian security guard walking along a quiet, warmly lit residential estate pathway at dusk"
-                width={1400}
-                height={933}
+                alt="Uniformed Nigerian security guard standing watch before an illuminated modern residential estate gate at dusk"
+                width={1200}
+                height={800}
                 loading="eager"
                 decoding="async"
-                className="w-full h-auto aspect-[3/2] object-cover block"
+                className="w-full h-auto aspect-[3/2] object-cover object-top block"
               />
               <figcaption className="border-t border-[#D9DDD4] px-5 py-3 text-[0.8125rem] text-[#3D453D]">
                 Designed around real operational conditions: night shifts, intermittent signal and

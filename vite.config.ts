@@ -30,6 +30,6 @@ export default defineConfig({
     },
   },
   ssr: {
-    noExternal: ["lucide-react", "react-router", "react-router-dom"],
+    noExternal: ["lucide-react", "motion", "react-router", "react-router-dom"],
   },
 });

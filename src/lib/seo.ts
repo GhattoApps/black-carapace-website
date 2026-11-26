@@ -107,8 +107,8 @@ export function buildHeadTags(pathname: string): string {
     `<meta name="robots" content="${robots}" />`,
     ...(meta.path === "/"
       ? [
-          `<link rel="preload" as="image" href="/images/hero-estate-dusk-800.webp" imagesrcset="/images/hero-estate-dusk-480.webp 480w, /images/hero-estate-dusk-800.webp 800w, /images/hero-estate-dusk.webp 1600w" imagesizes="(min-width: 1024px) 48vw, calc(100vw - 40px)" fetchpriority="high" />`,
-        ]
+        `<link rel="preload" as="image" href="/images/hero-estate-dusk-800.webp" imagesrcset="/images/hero-estate-dusk-480.webp 480w, /images/hero-estate-dusk-800.webp 800w, /images/hero-estate-dusk.webp 1440w" imagesizes="100vw" fetchpriority="high" />`,
+      ]
       : []),
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,

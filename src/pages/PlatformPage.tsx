@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ProductPreview } from "@/components/ProductPreview";
 import { GuardCommandFlowDiagram } from "@/components/WorkflowDiagrams";
+import { ShiftCoverageChart } from "@/components/ShiftCoverageChart";
 import { Reveal } from "@/components/Reveal";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const ROADMAP_STAGES = [
   {
@@ -63,10 +65,10 @@ const ROADMAP_STAGES = [
 export function PlatformPage() {
   return (
     <>
-      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-22 border-b border-[rgba(245,245,239,0.12)]">
+      <section className="bg-[#101311] text-[#F5F5EF] py-18 md:py-26 border-b border-[rgba(245,245,239,0.12)]">
         <div className="bc-container max-w-4xl">
           <p className="bc-eyebrow text-[#B5CF84] m-0">THE PLATFORM</p>
-          <h1 className="mt-4 text-[2.15rem] sm:text-[3rem] font-semibold leading-[1.09] text-[#F5F5EF]">
+          <h1 className="mt-4 text-[2.2rem] sm:text-[3.1rem] font-semibold leading-[1.08] text-[#F5F5EF]">
             One connected platform for guards, supervisors and estate committees.
           </h1>
           <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-[#D9DDD4]">
@@ -76,8 +78,8 @@ export function PlatformPage() {
         </div>
       </section>
 
-      {/* Architecture Bridge */}
-      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-22 border-b border-[#D9DDD4]">
+      {/* Architecture Bridge + Bklit-Inspired Overnight Shift Telemetry Preview */}
+      <section className="surface-light bg-[#F5F5EF] text-[#101311] py-18 md:py-24 border-b border-[#D9DDD4]">
         <div className="bc-container space-y-10">
           <Reveal>
             <div className="max-w-3xl space-y-2.5">
@@ -94,6 +96,10 @@ export function PlatformPage() {
 
           <Reveal delay={0.04}>
             <GuardCommandFlowDiagram />
+          </Reveal>
+
+          <Reveal delay={0.06}>
+            <ShiftCoverageChart />
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2 border-t border-[#D9DDD4]">
@@ -123,7 +129,7 @@ export function PlatformPage() {
       </section>
 
       {/* Interactive Signature Preview */}
-      <section className="surface-light bg-[#FFFFFF] text-[#101311] py-16 md:py-22">
+      <section className="surface-light bg-[#FFFFFF] text-[#101311] py-18 md:py-24">
         <div className="bc-container space-y-10">
           <Reveal>
             <div className="max-w-2xl space-y-2.5">
@@ -144,7 +150,7 @@ export function PlatformPage() {
       {/* Customer-Friendly Build Roadmap */}
       <section
         id="development-status"
-        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 md:py-22 border-t border-[#D9DDD4]"
+        className="surface-light bg-[#F5F5EF] text-[#101311] py-18 md:py-24 border-t border-[#D9DDD4]"
       >
         <div className="bc-container space-y-10">
           <Reveal>
@@ -164,7 +170,12 @@ export function PlatformPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {ROADMAP_STAGES.map((col) => (
               <Reveal key={col.stage} className="h-full">
-                <div className="h-full rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF] p-6 space-y-5">
+                <SpotlightCard
+                  theme="light"
+                  spotlightColor="#B5CF84"
+                  intensity={0.22}
+                  className="h-full space-y-5"
+                >
                   <div className="pb-3.5 border-b border-[#D9DDD4]">
                     <span className="inline-block rounded-sm border border-[#D9DDD4] bg-[#F5F5EF] px-2.5 py-1 text-[0.75rem] font-semibold text-[#101311]">
                       {col.stage}
@@ -180,7 +191,7 @@ export function PlatformPage() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>

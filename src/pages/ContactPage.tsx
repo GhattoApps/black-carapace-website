@@ -4,10 +4,10 @@ import { ContactForm } from "@/components/ContactForm";
 export function ContactPage() {
   return (
     <>
-      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-22 border-b border-[rgba(245,245,239,0.12)]">
+      <section className="bg-[#101311] text-[#F5F5EF] py-18 md:py-26 border-b border-[rgba(245,245,239,0.12)]">
         <div className="bc-container max-w-4xl">
           <p className="bc-eyebrow text-[#B5CF84] m-0">GET IN TOUCH</p>
-          <h1 className="mt-4 text-[2.15rem] sm:text-[3rem] font-semibold leading-[1.09] text-[#F5F5EF]">
+          <h1 className="mt-4 text-[2.2rem] sm:text-[3.1rem] font-semibold leading-[1.08] text-[#F5F5EF]">
             Start a conversation.
           </h1>
           <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-[#D9DDD4]">

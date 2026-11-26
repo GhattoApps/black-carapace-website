@@ -5,11 +5,11 @@ import { Reveal } from "@/components/Reveal";
 export function SolutionsPage() {
   return (
     <>
-      <section className="bg-[#101311] text-[#F5F5EF] py-16 md:py-22 border-b border-[rgba(245,245,239,0.12)]">
+      <section className="bg-[#101311] text-[#F5F5EF] py-18 md:py-26 border-b border-[rgba(245,245,239,0.12)]">
         <div className="bc-container space-y-8">
           <div className="max-w-4xl">
             <p className="bc-eyebrow text-[#B5CF84] m-0">SOLUTIONS</p>
-            <h1 className="mt-4 text-[2.15rem] sm:text-[3rem] font-semibold leading-[1.09] text-[#F5F5EF]">
+            <h1 className="mt-4 text-[2.2rem] sm:text-[3.1rem] font-semibold leading-[1.08] text-[#F5F5EF]">
               Different responsibilities. One shared purpose.
             </h1>
             <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-[#D9DDD4]">
@@ -78,7 +78,7 @@ export function SolutionsPage() {
                   src="/images/who-residential-estate.webp"
                   srcSet="/images/who-residential-estate-800.webp 800w, /images/who-residential-estate.webp 1200w"
                   sizes="(min-width: 1024px) 55vw, calc(100vw - 40px)"
-                  alt="Elevated view of a contemporary residential estate community in warm late-afternoon light"
+                  alt="Aerial golden-hour view of a gated Nigerian residential estate community with white modern residences and palm-lined streets"
                   width={1200}
                   height={800}
                   loading="eager"
@@ -120,15 +120,15 @@ export function SolutionsPage() {
               <Reveal delay={0.04}>
                 <div className="overflow-hidden rounded-[8px] border border-[#D9DDD4] bg-[#F5F5EF]">
                   <img
-                    src="/images/who-security-supervisor.webp"
-                    srcSet="/images/who-security-supervisor-800.webp 800w, /images/who-security-supervisor.webp 1200w"
+                    src="/images/who-security-officer.webp"
+                    srcSet="/images/who-security-officer-800.webp 800w, /images/who-security-officer.webp 1200w"
                     sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
-                    alt="Security operations supervisor reviewing operational records on a tablet in natural office daylight"
+                    alt="Smiling uniformed Nigerian security officer holding a patrol notepad outside a residential estate property"
                     width={1200}
                     height={800}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-auto aspect-[3/2] object-cover block"
+                    className="w-full h-auto aspect-[3/2] object-cover object-top block"
                   />
                 </div>
               </Reveal>

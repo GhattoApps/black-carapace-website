@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ProductPreview } from "@/components/ProductPreview";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import BlurText from "@/components/ui/BlurText";
 
 const CHALLENGES = [
   {
@@ -71,20 +73,22 @@ const AUDIENCES = [
     body: "Keep estate boundaries, gate standards and security history in your committee's hands — even when guard firms change.",
     image: "/images/who-residential-estate.webp",
     image800: "/images/who-residential-estate-800.webp",
-    alt: "Elevated late-afternoon architectural view of a contemporary gated residential estate community with tree-lined paved streets",
+    alt: "Aerial golden-hour view of a gated Nigerian residential estate community with white modern residences and palm-lined streets",
     width: 1200,
     height: 800,
+    imgPos: "object-center",
     linkLabel: "For residential estates",
     to: "/solutions#residential-estates",
   },
   {
     title: "Private security companies",
     body: "Coordinate shifts, confirm post coverage and support guards across every client estate you serve.",
-    image: "/images/who-security-supervisor.webp",
-    image800: "/images/who-security-supervisor-800.webp",
-    alt: "Nigerian security operations supervisor reviewing operational information on a tablet inside a daylight estate management office",
+    image: "/images/who-security-officer.webp",
+    image800: "/images/who-security-officer-800.webp",
+    alt: "Smiling uniformed Nigerian security officer holding a patrol notepad outside a contemporary residential estate property",
     width: 1200,
     height: 800,
+    imgPos: "object-top",
     linkLabel: "For security companies",
     to: "/solutions#security-companies",
   },
@@ -96,6 +100,7 @@ const AUDIENCES = [
     alt: "Contemporary stone and concrete estate gatehouse canopy illuminated subtly at golden hour",
     width: 1200,
     height: 800,
+    imgPos: "object-center",
     linkLabel: "For property managers",
     to: "/solutions#property-managers",
   },
@@ -154,67 +159,108 @@ const TRUST_PRINCIPLES = [
 export function HomePage() {
   return (
     <>
-      {/* 1. ASYMMETRIC 5/7 EDITORIAL SPLIT HERO */}
+      {/* 1. FULL-VIEWPORT CINEMATIC ARCHITECTURAL HERO */}
       <section
-        className="relative overflow-hidden bg-[#101311] text-[#F5F5EF]"
+        className="relative min-h-[calc(100svh-72px)] flex flex-col justify-between overflow-hidden bg-[#101311] text-[#F5F5EF]"
         aria-labelledby="hero-heading"
       >
-        <div className="bc-container pt-8 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <p className="bc-eyebrow text-[#B5CF84] m-0">
-                A BETTER STANDARD FOR PRIVATE SECURITY
-              </p>
-              <h1
-                id="hero-heading"
-                className="text-[1.85rem] min-[375px]:text-[2.1rem] sm:text-[2.65rem] lg:text-[2.3rem] xl:text-[2.85rem] font-semibold tracking-[-0.03em] leading-[1.09] text-[#F5F5EF]"
-              >
-                Security you can see.
-                <br />
-                Accountability you can trust.
-              </h1>
-              <p className="max-w-[46ch] text-[1rem] sm:text-[1.0625rem] leading-relaxed text-[#D9DDD4] m-0">
-                Connect field guards, supervisors and estate managers in one system — turning daily
-                patrols, gate posts and incident reports into clear, verifiable records.
-              </p>
+        <img
+          src="/images/hero-estate-dusk.webp"
+          srcSet="/images/hero-estate-dusk-480.webp 480w, /images/hero-estate-dusk-800.webp 800w, /images/hero-estate-dusk.webp 1440w"
+          sizes="100vw"
+          alt="Luxury residential estate entrance gatehouse with dual boom barriers and warm architectural lighting beneath a twilight sky"
+          width={1440}
+          height={966}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
+        />
 
-              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
-                <Link to="/platform" className="bc-btn bc-btn-signal w-full sm:w-auto">
-                  <span>Explore the platform</span>
-                  <ArrowRight size={17} className="bc-btn-arrow" aria-hidden="true" />
-                </Link>
-                <Link to="/contact" className="bc-btn bc-btn-outline-light w-full sm:w-auto">
-                  Request early access
-                </Link>
+        {/* Calibrated multi-stop architectural gradient keeping the gatehouse & twilight sky vivid while guaranteeing AAA contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: [
+              "linear-gradient(96deg, rgba(16,19,17,0.92) 0%, rgba(16,19,17,0.78) 40%, rgba(16,19,17,0.34) 72%, rgba(16,19,17,0.18) 100%)",
+              "linear-gradient(180deg, rgba(16,19,17,0.48) 0%, rgba(16,19,17,0.12) 44%, rgba(16,19,17,0.94) 100%)",
+            ].join(", "),
+          }}
+        />
+
+        <div className="relative z-10 bc-container flex-1 flex items-center pt-9 pb-8 sm:py-16 lg:py-20">
+          <div className="max-w-[680px] space-y-5 sm:space-y-6">
+            <p className="bc-eyebrow text-[#B5CF84] m-0">
+              A BETTER STANDARD FOR PRIVATE SECURITY
+            </p>
+            <h1
+              id="hero-heading"
+              className="text-[2.05rem] min-[375px]:text-[2.25rem] sm:text-[3.35rem] lg:text-[3.85rem] xl:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.06] text-[#F5F5EF]"
+            >
+              Security you can see.
+              <br />
+              Accountability you can trust.
+            </h1>
+            <p className="max-w-[50ch] text-[0.975rem] sm:text-[1.125rem] leading-relaxed text-[#E3E7DE] m-0">
+              Connect field guards, supervisors and estate managers in one system — turning daily
+              patrols, gate posts and incident reports into clear, verifiable records.
+            </p>
+
+            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <Link to="/platform" className="bc-btn bc-btn-signal w-full sm:w-auto">
+                <span>Explore the platform</span>
+                <ArrowRight size={17} className="bc-btn-arrow" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="bc-btn bc-btn-outline-light bg-[#101311]/45 backdrop-blur-sm w-full sm:w-auto"
+              >
+                Request early access
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Architectural Anchoring Strip inside the 100svh Frame */}
+        <div className="relative z-10 border-t border-[rgba(245,245,239,0.16)] bg-[#101311]/78 backdrop-blur-md">
+          <div className="bc-container py-3.5 sm:py-5 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 items-center">
+            <div className="space-y-0.5">
+              <div className="text-[0.65rem] sm:text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#B5CF84]">
+                Guard Mobile App
+              </div>
+              <div className="text-[0.8125rem] sm:text-[0.875rem] text-[#F5F5EF]">
+                Night-first, offline-resilient patrols
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <figure className="m-0 overflow-hidden rounded-[8px] border border-[rgba(245,245,239,0.16)] bg-[#1A1F1B]">
-                <img
-                  src="/images/hero-estate-dusk.webp"
-                  srcSet="/images/hero-estate-dusk-480.webp 480w, /images/hero-estate-dusk-800.webp 800w, /images/hero-estate-dusk.webp 1600w"
-                  sizes="(min-width: 1024px) 48vw, calc(100vw - 40px)"
-                  alt="Contemporary residential estate entrance and minimalist concrete-and-timber gatehouse illuminated calmly at dusk"
-                  width={1600}
-                  height={900}
-                  fetchPriority="high"
-                  decoding="sync"
-                  className="w-full h-auto aspect-[16/10] object-cover block"
-                />
-                <figcaption className="border-t border-[rgba(245,245,239,0.12)] px-4 py-3 text-[0.8125rem] text-[#C2C8BC] flex flex-wrap items-center justify-between gap-2">
-                  <span>Built for estates, security providers and property managers.</span>
-                  <span className="text-[#B5CF84] font-medium shrink-0">In active development</span>
-                </figcaption>
-              </figure>
+            <div className="space-y-0.5">
+              <div className="text-[0.65rem] sm:text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#B5CF84]">
+                Supervisor Command
+              </div>
+              <div className="text-[0.8125rem] sm:text-[0.875rem] text-[#F5F5EF]">
+                Clear timelines &amp; escalation review
+              </div>
+            </div>
+            <div className="space-y-0.5">
+              <div className="text-[0.65rem] sm:text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#B5CF84]">
+                Estate Continuity
+              </div>
+              <div className="text-[0.8125rem] sm:text-[0.875rem] text-[#F5F5EF]">
+                Maps and logs owned by the estate
+              </div>
+            </div>
+            <div className="flex lg:justify-end">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(181,207,132,0.38)] bg-[rgba(181,207,132,0.12)] px-3 py-1 text-[0.75rem] font-medium text-[#B5CF84]">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B5CF84]" />
+                <span>In active development</span>
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. THE CHALLENGE (Warm Ivory) */}
+      {/* 2. THE CHALLENGE (Warm Ivory, Screen-Paced) */}
       <section
-        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 sm:py-20 md:py-24 border-t border-[#D9DDD4]"
+        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 sm:py-20 lg:min-h-[84svh] lg:flex lg:flex-col lg:justify-center lg:py-24 border-t border-[#D9DDD4]"
         aria-labelledby="challenge-heading"
       >
         <div className="bc-container">
@@ -222,12 +268,11 @@ export function HomePage() {
             <div className="lg:col-span-5">
               <Reveal>
                 <p className="bc-eyebrow text-[#3D453D] m-0">THE CHALLENGE</p>
-                <h2
+                <BlurText
                   id="challenge-heading"
-                  className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.6rem] font-semibold leading-[1.12] text-[#101311]"
-                >
-                  Security deserves more than assumptions.
-                </h2>
+                  text="Security deserves more than assumptions."
+                  className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.65rem] font-semibold leading-[1.1] text-[#101311]"
+                />
                 <div className="mt-5 max-w-[65ch] space-y-4 text-[1rem] leading-relaxed text-[#3D453D]">
                   <p className="m-0">
                     Security teams protect residents and property around the clock. Yet most estates
@@ -280,22 +325,21 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. CONSOLIDATED PLATFORM + 2x2 CORE CAPABILITIES (Editorial White) */}
+      {/* 3. CONSOLIDATED PLATFORM + CORE CAPABILITIES (Editorial White) */}
       <section
-        className="surface-light bg-[#FFFFFF] text-[#101311] py-16 sm:py-20 md:py-24 border-t border-[#D9DDD4]"
+        className="surface-light bg-[#FFFFFF] text-[#101311] py-16 sm:py-20 lg:py-24 border-t border-[#D9DDD4]"
         aria-labelledby="platform-heading"
       >
-        <div className="bc-container space-y-12">
+        <div className="bc-container space-y-12 lg:space-y-14">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
               <div className="lg:col-span-7">
                 <p className="bc-eyebrow text-[#3D453D] m-0">THE PLATFORM</p>
-                <h2
+                <BlurText
                   id="platform-heading"
-                  className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.65rem] font-semibold leading-[1.12] text-[#101311]"
-                >
-                  One platform. Every team connected.
-                </h2>
+                  text="One platform. Every team connected."
+                  className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.65rem] font-semibold leading-[1.1] text-[#101311]"
+                />
               </div>
               <div className="lg:col-span-5">
                 <p className="max-w-[65ch] text-[1rem] leading-relaxed text-[#3D453D] m-0">
@@ -310,8 +354,8 @@ export function HomePage() {
             <ProductPreview />
           </Reveal>
 
-          {/* 2x2 Stone-ruled Core Capabilities */}
-          <div className="pt-4 border-t border-[#D9DDD4] space-y-10">
+          {/* 2x2 React Bits Spotlight Cards */}
+          <div className="pt-6 border-t border-[#D9DDD4] space-y-10">
             <Reveal>
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <div>
@@ -330,35 +374,35 @@ export function HomePage() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 border border-[#D9DDD4] rounded-[8px] overflow-hidden bg-[#FFFFFF]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {CORE_CAPABILITIES.map((cap, idx) => (
-                <Reveal
-                  key={cap.title}
-                  delay={idx * 0.03}
-                  className={[
-                    "p-6 sm:p-8 space-y-4 border-[#D9DDD4]",
-                    idx < 2 ? "border-b" : idx === 2 ? "border-b md:border-b-0" : "",
-                    idx % 2 === 0 ? "md:border-r" : "",
-                  ].join(" ")}
-                >
-                  <p className="bc-eyebrow text-[#3D453D] m-0">{cap.eyebrow}</p>
-                  <h4 className="text-[1.25rem] sm:text-[1.375rem] font-semibold text-[#101311] leading-snug">
-                    {cap.title}
-                  </h4>
-                  <p className="max-w-[55ch] text-[0.9375rem] leading-relaxed text-[#3D453D] m-0">
-                    {cap.body}
-                  </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 pt-1 text-[0.875rem] font-medium text-[#101311] list-none p-0 m-0">
-                    {cap.items.map((point) => (
-                      <li key={point} className="flex items-center gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-[#232923] shrink-0"
-                        />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <Reveal key={cap.title} delay={idx * 0.03} className="h-full">
+                  <SpotlightCard
+                    theme="light"
+                    spotlightColor="#B5CF84"
+                    intensity={0.28}
+                    borderGlow={0.7}
+                    className="h-full space-y-4"
+                  >
+                    <p className="bc-eyebrow text-[#3D453D] m-0">{cap.eyebrow}</p>
+                    <h4 className="text-[1.25rem] sm:text-[1.375rem] font-semibold text-[#101311] leading-snug">
+                      {cap.title}
+                    </h4>
+                    <p className="max-w-[55ch] text-[0.9375rem] leading-relaxed text-[#3D453D] m-0">
+                      {cap.body}
+                    </p>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 pt-1 text-[0.875rem] font-medium text-[#101311] list-none p-0 m-0">
+                      {cap.items.map((point) => (
+                        <li key={point} className="flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[#232923] shrink-0"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </SpotlightCard>
                 </Reveal>
               ))}
             </div>
@@ -366,21 +410,20 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. WHO WE SERVE (Warm Ivory) */}
+      {/* 4. WHO WE SERVE (Warm Ivory, Screen-Paced) */}
       <section
-        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 sm:py-20 md:py-24 border-t border-[#D9DDD4]"
+        className="surface-light bg-[#F5F5EF] text-[#101311] py-16 sm:py-20 lg:min-h-[84svh] lg:flex lg:flex-col lg:justify-center lg:py-24 border-t border-[#D9DDD4]"
         aria-labelledby="audience-heading"
       >
         <div className="bc-container space-y-10 md:space-y-12">
           <Reveal>
             <div className="max-w-3xl">
               <p className="bc-eyebrow text-[#3D453D] m-0">WHO IT&apos;S FOR</p>
-              <h2
+              <BlurText
                 id="audience-heading"
-                className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.65rem] font-semibold leading-[1.12] text-[#101311]"
-              >
-                Built for the teams protecting every site.
-              </h2>
+                text="Built for the teams protecting every site."
+                className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.65rem] font-semibold leading-[1.1] text-[#101311]"
+              />
             </div>
           </Reveal>
 
@@ -388,7 +431,7 @@ export function HomePage() {
             {AUDIENCES.map((group, idx) => (
               <Reveal key={group.title} delay={idx * 0.04} className="h-full">
                 <article className="flex flex-col h-full">
-                  <div className="overflow-hidden rounded-[6px] border border-[#D9DDD4] bg-[#FFFFFF]">
+                  <div className="overflow-hidden rounded-[8px] border border-[#D9DDD4] bg-[#FFFFFF]">
                     <img
                       src={group.image}
                       srcSet={`${group.image800} 800w, ${group.image} 1200w`}
@@ -398,7 +441,7 @@ export function HomePage() {
                       height={group.height}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-auto aspect-[3/2] object-cover block"
+                      className={`w-full h-auto aspect-[3/2] object-cover ${group.imgPos} block`}
                     />
                   </div>
                   <h3 className="mt-5 text-[1.25rem] font-semibold text-[#101311]">
@@ -423,26 +466,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. FIELD REALITIES & OFFLINE RESILIENCE (Dark Mid-Page Anchor) */}
+      {/* 5. FIELD REALITIES & OFFLINE RESILIENCE (Dark Mid-Page Anchor, Screen-Paced) */}
       <section
-        className="bg-[#101311] text-[#F5F5EF] py-16 sm:py-20 md:py-24 border-t border-[rgba(245,245,239,0.12)]"
+        className="bg-[#101311] text-[#F5F5EF] py-16 sm:py-20 lg:min-h-[86svh] lg:flex lg:flex-col lg:justify-center lg:py-24 border-t border-[rgba(245,245,239,0.12)]"
         aria-labelledby="conditions-heading"
       >
         <div className="bc-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6">
               <Reveal>
-                <div className="overflow-hidden rounded-[8px] border border-[rgba(245,245,239,0.14)] bg-[#232923]">
+                <div className="overflow-hidden rounded-[10px] border border-[rgba(245,245,239,0.16)] bg-[#232923]">
                   <img
                     src="/images/field-guard-dusk.webp"
-                    srcSet="/images/field-guard-dusk-800.webp 800w, /images/field-guard-dusk.webp 1400w"
+                    srcSet="/images/field-guard-dusk-800.webp 800w, /images/field-guard-dusk.webp 1200w"
                     sizes="(min-width: 1024px) 46vw, calc(100vw - 40px)"
-                    alt="Professional Nigerian security guard in a crisp dark charcoal uniform walking along a warmly lit residential estate pathway at dusk holding a rugged smartphone"
-                    width={1400}
-                    height={933}
+                    alt="Uniformed Nigerian security guard standing watch before an illuminated modern residential estate gate at dusk"
+                    width={1200}
+                    height={800}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-auto aspect-[3/2] object-cover block"
+                    className="w-full h-auto aspect-[3/2] object-cover object-top block"
                   />
                 </div>
               </Reveal>
@@ -451,12 +494,11 @@ export function HomePage() {
             <div className="lg:col-span-6 space-y-5">
               <Reveal delay={0.04}>
                 <p className="bc-eyebrow text-[#B5CF84] m-0">FIELD REALITIES &amp; OFFLINE DESIGN</p>
-                <h2
+                <BlurText
                   id="conditions-heading"
-                  className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.6rem] font-semibold leading-[1.12] text-[#F5F5EF]"
-                >
-                  Built for night shifts and weak signal.
-                </h2>
+                  text="Built for night shifts and weak signal."
+                  className="mt-3 text-[1.9rem] sm:text-[2.35rem] lg:text-[2.65rem] font-semibold leading-[1.1] text-[#F5F5EF]"
+                />
                 <p className="mt-4 max-w-[65ch] text-[1rem] leading-relaxed text-[#C2C8BC]">
                   Field teams work through low light, long shifts and patchy mobile coverage. Black
                   Carapace uses simple, low-glare workflows that keep working offline and put guard
@@ -486,7 +528,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. HOW IT WORKS (Warm Ivory 01-04 Sequence with Fixed Vertical Dividers) */}
+      {/* 6. HOW IT WORKS (Warm Ivory 01-04 Sequence) */}
       <section
         className="surface-light bg-[#F5F5EF] text-[#101311] py-16 sm:py-20 md:py-24 border-t border-[#D9DDD4]"
         aria-labelledby="how-heading"
@@ -538,9 +580,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. TRUST, SAFETY & PRIVACY + CONSOLIDATED DEVELOPMENT TRANSPARENCY (Editorial White) */}
+      {/* 7. TRUST, SAFETY & PRIVACY (Editorial White, Screen-Paced) */}
       <section
-        className="surface-light bg-[#FFFFFF] text-[#101311] py-16 sm:py-20 md:py-24 border-t border-[#D9DDD4]"
+        className="surface-light bg-[#FFFFFF] text-[#101311] py-16 sm:py-20 lg:min-h-[82svh] lg:flex lg:flex-col lg:justify-center lg:py-24 border-t border-[#D9DDD4]"
         aria-labelledby="trust-heading"
       >
         <div className="bc-container space-y-10 md:space-y-12">
@@ -575,7 +617,7 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="rounded-[6px] border border-[#D9DDD4] bg-[#F5F5EF] p-5 md:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="rounded-[8px] border border-[#D9DDD4] bg-[#F5F5EF] p-5 md:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="space-y-1 max-w-3xl">
               <div className="text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-[#232923]">
                 Where we are today · Active development
@@ -599,7 +641,7 @@ export function HomePage() {
 
       {/* 8. FINAL CTA (Graphite) */}
       <section
-        className="bg-[#232923] text-[#F5F5EF] py-16 md:py-24 border-t border-[rgba(245,245,239,0.14)]"
+        className="bg-[#232923] text-[#F5F5EF] py-20 md:py-28 border-t border-[rgba(245,245,239,0.14)]"
         aria-labelledby="closing-cta-heading"
       >
         <div className="bc-container">
