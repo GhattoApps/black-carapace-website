@@ -10,9 +10,9 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   "/": {
     path: "/",
-    title: "Black Carapace — Connected Security Operations",
+    title: "Black Carapace — A clear record of every security shift",
     description:
-      "Connect field guards, supervisors and estate managers in one system — bringing clearer visibility, patrol accountability and calmer coordination to private security.",
+      "Guards log patrols, incidents, and shift handovers, supervisors review the timeline, and estates keep the record even when security providers change.",
     ogType: "website",
   },
   "/platform": {
@@ -105,11 +105,6 @@ export function buildHeadTags(pathname: string): string {
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="bc-prerender-route" content="${escapeHtml(meta.path)}" />`,
     `<meta name="robots" content="${robots}" />`,
-    ...(meta.path === "/"
-      ? [
-        `<link rel="preload" as="image" href="/images/hero-estate-dusk-800.webp" imagesrcset="/images/hero-estate-dusk-480.webp 480w, /images/hero-estate-dusk-800.webp 800w, /images/hero-estate-dusk.webp 1440w" imagesizes="100vw" fetchpriority="high" />`,
-      ]
-      : []),
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:type" content="${meta.ogType ?? "website"}" />`,

@@ -11,6 +11,7 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
@@ -21,7 +22,17 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     setMenuOpen(false);
+    setHeaderHidden(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onHeaderHidden = (event: Event) => {
+      const custom = event as CustomEvent<boolean>;
+      setHeaderHidden(Boolean(custom.detail));
+    };
+    window.addEventListener("bc:header-hidden", onHeaderHidden);
+    return () => window.removeEventListener("bc:header-hidden", onHeaderHidden);
+  }, []);
 
   useEffect(() => {
     if (hash) {
@@ -47,14 +58,14 @@ export function Layout({ children }: LayoutProps) {
   }, [menuOpen]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F5EF] text-[#101311]">
+    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F5F5EF]">
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} hidden={headerHidden} />
       <main id="main-content" tabIndex={-1} inert={menuOpen} className="flex-1 outline-none">
         {children}
       </main>

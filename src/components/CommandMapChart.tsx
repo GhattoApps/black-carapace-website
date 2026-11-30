@@ -45,7 +45,7 @@ export const PATROL_CHECKPOINTS: PatrolCheckpoint[] = [
     label: "Central Junction",
     shortLabel: "Central Junction",
     time: "22:14",
-    status: "Saved offline",
+    status: "Queued offline (in development)",
     statusTone: "offline",
     detail: "Queued safely on device during weak cellular signal",
     coord: [55.2, 54.2],
@@ -105,7 +105,10 @@ export function CommandMapChart({
     if (!container) return;
 
     async function initChart() {
-      if (started || disposed) return;
+      if (started || disposed || !containerRef.current) return;
+      if (containerRef.current.clientWidth === 0 || containerRef.current.clientHeight === 0) {
+        return;
+      }
       started = true;
       const [
         echarts,
@@ -119,7 +122,14 @@ export function CommandMapChart({
         import("echarts/renderers"),
       ]);
 
-      if (disposed || !containerRef.current) return;
+      if (
+        disposed ||
+        !containerRef.current ||
+        containerRef.current.clientWidth === 0 ||
+        containerRef.current.clientHeight === 0
+      ) {
+        return;
+      }
 
       echarts.use([LinesChart, EffectScatterChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
@@ -249,16 +259,25 @@ export function CommandMapChart({
 
       if (typeof ResizeObserver !== "undefined" && containerRef.current) {
         resizeObserver = new ResizeObserver(() => {
-          chart.resize();
+          const el = containerRef.current;
+          if (disposed || !el || el.clientWidth === 0 || el.clientHeight === 0) return;
+          if (!chart.isDisposed()) {
+            chart.resize();
+          }
         });
         resizeObserver.observe(containerRef.current);
       }
     }
 
+    let waitVisibleObserver: ResizeObserver | null = null;
     const rect = container.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 360 || typeof IntersectionObserver === "undefined") {
+    if (
+      (rect.top <= window.innerHeight + 360 || typeof IntersectionObserver === "undefined") &&
+      container.clientWidth > 0 &&
+      container.clientHeight > 0
+    ) {
       initChart();
-    } else {
+    } else if (typeof IntersectionObserver !== "undefined" && container.clientWidth > 0) {
       ioObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
@@ -269,14 +288,26 @@ export function CommandMapChart({
         { rootMargin: "360px 0px" }
       );
       ioObserver.observe(container);
+    } else if (typeof ResizeObserver !== "undefined") {
+      waitVisibleObserver = new ResizeObserver(() => {
+        if (!disposed && container.clientWidth > 0 && container.clientHeight > 0) {
+          waitVisibleObserver?.disconnect();
+          waitVisibleObserver = null;
+          initChart();
+        }
+      });
+      waitVisibleObserver.observe(container);
     }
 
     return () => {
       disposed = true;
       ioObserver?.disconnect();
+      waitVisibleObserver?.disconnect();
       resizeObserver?.disconnect();
       if (chartRef.current) {
-        chartRef.current.dispose();
+        if (!chartRef.current.isDisposed()) {
+          chartRef.current.dispose();
+        }
         chartRef.current = null;
       }
     };
@@ -285,7 +316,10 @@ export function CommandMapChart({
   // Sync chart highlight smoothly whenever selectedId changes
   useEffect(() => {
     const chart = chartRef.current;
-    if (!chart) return;
+    const el = containerRef.current;
+    if (!chart || chart.isDisposed() || !el || el.clientWidth === 0 || el.clientHeight === 0) {
+      return;
+    }
     const reduceMotion =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const activeCp =
@@ -335,7 +369,10 @@ export function CommandMapChart({
   return (
     <div
       className={cn(
-        "relative w-full aspect-[1024/580] overflow-hidden rounded-[8px] border border-[#262B30] bg-[#0B0D0E]",
+        "relative w-full overflow-hidden bg-[#09090B]",
+        compact
+          ? "aspect-[1024/580] rounded-[10px] border border-white/[0.08]"
+          : "aspect-[16/9] lg:aspect-[21/9.2] max-h-[500px]",
         className
       )}
     >
@@ -352,7 +389,7 @@ export function CommandMapChart({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_58%,rgba(11,13,14,0.45)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_54%,rgba(9,9,11,0.55)_100%)]"
       />
       <div
         ref={containerRef}
@@ -363,17 +400,17 @@ export function CommandMapChart({
 
       {!compact && (
         <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="rounded-[5px] border border-[rgba(245,245,239,0.14)] bg-[#0B0D0E]/85 backdrop-blur-sm px-2.5 py-1 text-[0.6875rem] text-[#D9DDD4]">
+          <div className="rounded-[6px] border border-white/[0.12] bg-[#09090B]/88 px-2.5 py-1 text-[0.6875rem] text-[#F5F5EF]">
             <span className="font-semibold text-[#B5CF84]">{active.shortLabel}</span>
             <span className="mx-1.5 text-[#555F55]">·</span>
             <span className="bc-tabular">{active.time}</span>
           </div>
-          <div className="hidden sm:flex items-center gap-3 rounded-[5px] border border-[rgba(245,245,239,0.14)] bg-[#0B0D0E]/85 backdrop-blur-sm px-2.5 py-1 text-[0.6875rem] text-[#C2C8BC]">
+          <div className="hidden sm:flex items-center gap-3 rounded-[6px] border border-white/[0.12] bg-[#09090B]/88 px-2.5 py-1 text-[0.6875rem] text-[#B8BEB5]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B5CF84]" /> Synced
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA]" /> Offline Queue
+              <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA]" /> Offline queue (in dev)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" /> Next

@@ -23,10 +23,10 @@ const INITIAL_VALUES: FormValues = {
 };
 
 const ROLE_OPTIONS = [
-  "Residential estate or committee",
+  "Residential estate",
   "Private security company",
-  "Property or facility management",
-  "Operations or technology partner",
+  "Property management",
+  "Operations partner",
   "Other",
 ];
 
@@ -48,6 +48,7 @@ export function ContactForm() {
     | { kind: "error"; message: string }
   >({ kind: "idle" });
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
   const [liveNotice, setLiveNotice] = useState("");
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -98,6 +99,7 @@ export function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setCopied(false);
+    setCopyError("");
 
     const nextErrors = validate(values);
     setErrors(nextErrors);
@@ -114,6 +116,7 @@ export function ContactForm() {
 
     if (!hasEndpoint) {
       setStatus({ kind: "unconfigured", summary: formatSummary(values) });
+      setLiveNotice("Summary ready. No request was sent.");
       return;
     }
 
@@ -158,18 +161,20 @@ export function ContactForm() {
 
   async function handleCopySummary() {
     if (status.kind !== "unconfigured") return;
+    setCopyError("");
     try {
       await navigator.clipboard.writeText(status.summary);
       setCopied(true);
       setLiveNotice("Enquiry summary copied to clipboard.");
     } catch {
       setCopied(false);
+      setCopyError("Clipboard access was blocked. Select and copy the summary text above manually.");
       setLiveNotice("Could not access clipboard.");
     }
   }
 
   const inputBase =
-    "w-full min-h-[48px] rounded-[4px] border bg-[#FFFFFF] px-3.5 py-2.5 text-[0.9375rem] text-[#101311] placeholder:text-[#6B7468] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#101311] focus-visible:outline-offset-2";
+    "w-full min-h-[48px] rounded-[10px] border bg-[#FFFFFF] px-3.5 py-2.5 text-[0.9375rem] text-[#09090B] placeholder:text-[#666F66] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#09090B] focus-visible:outline-offset-2";
 
   return (
     <div className="space-y-5">
@@ -177,7 +182,19 @@ export function ContactForm() {
         {liveNotice}
       </div>
 
-      <p className="text-[0.8125rem] text-[#555F55] m-0">
+      {!hasEndpoint && (
+        <div className="rounded-[10px] border border-[#D8DDD5] bg-[#F7F8F5] p-4 space-y-1">
+          <p className="text-[0.875rem] font-semibold text-[#09090B] m-0">
+            Online delivery is not active on this preview.
+          </p>
+          <p className="text-[0.8125rem] leading-relaxed text-[#3D453D] m-0">
+            Submitting this form validates your details locally and generates a copyable summary
+            in your browser. Nothing is sent or stored.
+          </p>
+        </div>
+      )}
+
+      <p className="text-[0.8125rem] text-[#565F56] m-0">
         All fields are required unless marked optional.
       </p>
 
@@ -198,7 +215,7 @@ export function ContactForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="fullName" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
+            <label htmlFor="fullName" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
               Full name
             </label>
             <input
@@ -215,7 +232,9 @@ export function ContactForm() {
                 setValues((v) => ({ ...v, fullName: e.target.value }));
                 if (errors.fullName) setErrors((err) => ({ ...err, fullName: undefined }));
               }}
-              className={`${inputBase} ${errors.fullName ? "border-[#991B1B]" : "border-[#858E80]"}`}
+              className={`${inputBase} ${
+                errors.fullName ? "border-[#B91C1C]" : "border-[#737C72] hover:border-[#09090B]"
+              }`}
             />
             {errors.fullName && (
               <p id="fullName-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
@@ -225,7 +244,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="workEmail" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
+            <label htmlFor="workEmail" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
               Work email
             </label>
             <input
@@ -244,7 +263,9 @@ export function ContactForm() {
                 setValues((v) => ({ ...v, workEmail: e.target.value }));
                 if (errors.workEmail) setErrors((err) => ({ ...err, workEmail: undefined }));
               }}
-              className={`${inputBase} ${errors.workEmail ? "border-[#991B1B]" : "border-[#858E80]"}`}
+              className={`${inputBase} ${
+                errors.workEmail ? "border-[#B91C1C]" : "border-[#737C72] hover:border-[#09090B]"
+              }`}
             />
             {errors.workEmail && (
               <p id="workEmail-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
@@ -255,7 +276,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="organization" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
+          <label htmlFor="organization" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
             Estate or company name
           </label>
           <input
@@ -272,7 +293,9 @@ export function ContactForm() {
               setValues((v) => ({ ...v, organization: e.target.value }));
               if (errors.organization) setErrors((err) => ({ ...err, organization: undefined }));
             }}
-            className={`${inputBase} ${errors.organization ? "border-[#991B1B]" : "border-[#858E80]"}`}
+            className={`${inputBase} ${
+              errors.organization ? "border-[#B91C1C]" : "border-[#737C72] hover:border-[#09090B]"
+            }`}
           />
           {errors.organization && (
             <p id="organization-error" className="mt-1.5 text-[0.8125rem] font-medium text-[#991B1B] m-0">
@@ -283,7 +306,7 @@ export function ContactForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="roleType" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
+            <label htmlFor="roleType" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
               Organization type
             </label>
             <div className="relative">
@@ -300,14 +323,14 @@ export function ContactForm() {
                   if (errors.roleType) setErrors((err) => ({ ...err, roleType: undefined }));
                 }}
                 className={`${inputBase} appearance-none pr-10 [color-scheme:light] ${
-                  values.roleType ? "text-[#101311]" : "text-[#555F55]"
-                } ${errors.roleType ? "border-[#991B1B]" : "border-[#858E80]"}`}
+                  values.roleType ? "text-[#09090B]" : "text-[#565F56]"
+                } ${errors.roleType ? "border-[#B91C1C]" : "border-[#737C72] hover:border-[#09090B]"}`}
               >
-                <option value="" className="bg-[#FFFFFF] text-[#555F55]">
+                <option value="" className="bg-[#FFFFFF] text-[#565F56]">
                   Choose one…
                 </option>
                 {ROLE_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#101311]">
+                  <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#09090B]">
                     {opt}
                   </option>
                 ))}
@@ -326,7 +349,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="enquiryType" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
+            <label htmlFor="enquiryType" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
               How can we help?
             </label>
             <div className="relative">
@@ -343,14 +366,14 @@ export function ContactForm() {
                   if (errors.enquiryType) setErrors((err) => ({ ...err, enquiryType: undefined }));
                 }}
                 className={`${inputBase} appearance-none pr-10 [color-scheme:light] ${
-                  values.enquiryType ? "text-[#101311]" : "text-[#555F55]"
-                } ${errors.enquiryType ? "border-[#991B1B]" : "border-[#858E80]"}`}
+                  values.enquiryType ? "text-[#09090B]" : "text-[#565F56]"
+                } ${errors.enquiryType ? "border-[#B91C1C]" : "border-[#737C72] hover:border-[#09090B]"}`}
               >
-                <option value="" className="bg-[#FFFFFF] text-[#555F55]">
+                <option value="" className="bg-[#FFFFFF] text-[#565F56]">
                   Choose a topic…
                 </option>
                 {ENQUIRY_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#101311]">
+                  <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#09090B]">
                     {opt}
                   </option>
                 ))}
@@ -370,22 +393,22 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-[0.875rem] font-medium text-[#101311] mb-1.5">
-            Message <span className="font-normal text-[#555F55]">(optional)</span>
+          <label htmlFor="message" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
+            Message <span className="font-normal text-[#565F56]">(optional)</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows={4}
             autoComplete="off"
-            placeholder="Tell us about your estate, number of sites or what you would like to improve…"
+            placeholder="Tell us about your estate, number of sites, or what you would like to improve…"
             value={values.message}
             onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
-            className={`${inputBase} min-h-[120px] border-[#858E80] resize-y`}
+            className={`${inputBase} min-h-[120px] border-[#737C72] hover:border-[#09090B] resize-y`}
           />
         </div>
 
-        <div className="pt-1 space-y-2.5">
+        <div className="pt-1">
           <button
             type="submit"
             disabled={status.kind === "submitting"}
@@ -400,28 +423,21 @@ export function ContactForm() {
                 ? "Sending…"
                 : hasEndpoint
                   ? "Send enquiry"
-                  : "Prepare enquiry summary"}
+                  : "Generate copyable summary"}
             </span>
           </button>
-
-          {!hasEndpoint && status.kind !== "unconfigured" && (
-            <p className="text-[0.8125rem] text-[#555F55] m-0">
-              Pre-release preview: checks your details locally and prepares a copyable summary
-              (online delivery opens once configured).
-            </p>
-          )}
         </div>
 
         {status.kind === "submitted" && (
           <div
             role="status"
             aria-live="polite"
-            className="flex items-start gap-3 rounded-[6px] border border-[#232923] bg-[#F5F5EF] p-4 text-[0.9375rem] text-[#101311]"
+            className="flex items-start gap-3 rounded-[10px] border border-[#2C4020] bg-[#EEF4E1] p-4 text-[0.9375rem] text-[#09090B]"
           >
-            <Check size={18} className="mt-0.5 shrink-0 text-[#232923]" aria-hidden="true" />
+            <Check size={18} className="mt-0.5 shrink-0 text-[#2C4020]" aria-hidden="true" />
             <div>
               <p className="font-semibold m-0">Enquiry received.</p>
-              <p className="mt-1 text-[0.875rem] text-[#3D453D] m-0">
+              <p className="mt-1 text-[0.875rem] text-[#2C4020] m-0">
                 Thank you for contacting Black Carapace. Your enquiry has been recorded by the
                 configured service.
               </p>
@@ -433,35 +449,38 @@ export function ContactForm() {
           <div
             role="status"
             aria-live="polite"
-            className="rounded-[6px] border border-[#232923] bg-[#F5F5EF] p-5 space-y-3.5"
+            className="rounded-[10px] border border-[#09090B] bg-[#F7F8F5] p-5 space-y-3.5"
           >
             <div className="space-y-1">
-              <p className="text-[0.9375rem] font-semibold text-[#101311] m-0">
-                Enquiry summary ready (not sent automatically)
+              <p className="text-[0.9375rem] font-semibold text-[#09090B] m-0">
+                Summary ready — not sent
               </p>
               <p className="text-[0.875rem] text-[#3D453D] m-0">
-                Online form delivery is not active on this pre-release preview yet, so nothing was
-                transmitted. Copy your formatted summary below for your records.
+                No request was sent. Online enquiry delivery is not configured yet, so copy the
+                summary below to keep or share once contact channels open.
               </p>
             </div>
-            <pre className="whitespace-pre-wrap rounded-[4px] border border-[#D9DDD4] bg-[#FFFFFF] p-3.5 text-[0.8125rem] font-sans text-[#101311] m-0">
+            <pre className="whitespace-pre-wrap rounded-[8px] border border-[#E4E7E2] bg-[#FFFFFF] p-3.5 text-[0.8125rem] font-sans text-[#09090B] m-0">
               {status.summary}
             </pre>
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="bc-btn bc-btn-outline-dark bc-btn-sm"
-            >
-              <Copy size={15} aria-hidden="true" />
-              <span>{copied ? "Copied to clipboard" : "Copy summary"}</span>
-            </button>
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="bc-btn bc-btn-secondary-light bc-btn-sm"
+              >
+                <Copy size={15} aria-hidden="true" />
+                <span>{copied ? "Copied to clipboard" : "Copy summary"}</span>
+              </button>
+              {copyError && <p className="text-[0.8125rem] text-[#991B1B] m-0">{copyError}</p>}
+            </div>
           </div>
         )}
 
         {status.kind === "error" && (
           <div
             role="alert"
-            className="rounded-[6px] border border-[#991B1B] bg-[#FFFFFF] p-4 text-[0.875rem] text-[#991B1B]"
+            className="rounded-[10px] border border-[#B91C1C] bg-[#FFFFFF] p-4 text-[0.875rem] text-[#991B1B]"
           >
             {status.message}
           </div>

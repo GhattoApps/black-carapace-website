@@ -1,115 +1,66 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { CommandMapChart, type CheckpointId } from "@/components/CommandMapChart";
 import { ShiftCoverageChart } from "@/components/ShiftCoverageChart";
 
-/**
- * Architectural diagrams and schematics for Platform and How It Works pages.
- * Uses Anime.js v4 (dynamically imported client-side) for the Guard <-> Command telemetry bridge,
- * Apache ECharts for Stage 01 site boundary mapping, and Bklit-inspired bars for Stage 04 review.
- */
-
 export function GuardCommandFlowDiagram() {
-  const scopeRootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = scopeRootRef.current;
-    if (!root) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    if (reduce) return;
-
-    let scope: { revert: () => void } | null = null;
-    let cancelled = false;
-
-    import("animejs").then(({ animate, createScope }) => {
-      if (cancelled || !scopeRootRef.current) return;
-      scope = createScope({ root: scopeRootRef.current }).add(() => {
-        animate(".bc-sync-pulse-out", {
-          translateX: [0, 148],
-          opacity: [0, 1, 1, 0],
-          duration: 1900,
-          ease: "inOutQuad",
-          loop: true,
-        });
-        animate(".bc-sync-pulse-in", {
-          translateX: [0, -148],
-          opacity: [0, 1, 1, 0],
-          duration: 2200,
-          delay: 650,
-          ease: "inOutQuad",
-          loop: true,
-        });
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      scope?.revert();
-    };
-  }, []);
-
   return (
-    <div
-      ref={scopeRootRef}
-      className="rounded-[10px] border border-[#D9DDD4] bg-[#FFFFFF] p-6 md:p-8 shadow-[0_8px_28px_rgba(16,19,17,0.04)]"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9DDD4] pb-4 text-[0.75rem] uppercase tracking-[0.1em] text-[#555F55]">
-        <span>Product preview · Architecture</span>
-        <span className="font-medium text-[#232923]">How Guard &amp; Command connect</span>
-      </div>
-
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-11 gap-5 items-center">
-        <div className="md:col-span-4 rounded-[8px] border border-[#D9DDD4] bg-[#F5F5EF] p-5 space-y-2">
-          <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#3D453D]">
-            Field Mobile App
-          </div>
-          <div className="text-[1.0625rem] font-semibold text-[#101311]">
-            Black Carapace Guard
-          </div>
-          <p className="text-[0.875rem] text-[#3D453D] m-0">
-            Captures shift check-ins, site photos and safety overrides offline inside private app
-            storage.
-          </p>
+    <div className="bc-bezel-outer-light">
+      <div className="bc-bezel-inner-light overflow-hidden text-[#09090B]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E7E2] bg-[#F7F8F5] px-5 sm:px-6 py-3.5 text-[0.8125rem]">
+          <span className="font-semibold text-[#09090B]">
+            Illustrative architecture · Guard to Estate record
+          </span>
+          <span className="text-[#565F56]">Not a live deployment</span>
         </div>
 
-        <div className="md:col-span-3 flex flex-col items-center justify-center py-2">
-          <div className="relative w-full max-w-[180px] hidden md:block">
-            <svg viewBox="0 0 180 64" className="w-full h-auto" aria-hidden="true">
-              <line
-                x1="8"
-                y1="20"
-                x2="172"
-                y2="20"
-                stroke="#232923"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
-              />
-              <polygon points="172,20 164,15 164,25" fill="#232923" />
-              <circle cx="16" cy="20" r="4" fill="#B5CF84" stroke="#101311" strokeWidth="1.5" className="bc-sync-pulse-out" />
-
-              <line x1="172" y1="44" x2="8" y2="44" stroke="#555F55" strokeWidth="1.5" />
-              <polygon points="8,44 16,39 16,49" fill="#555F55" />
-              <circle cx="164" cy="44" r="3.5" fill="#101311" className="bc-sync-pulse-in" />
-            </svg>
-          </div>
-          <div className="text-center space-y-1">
-            <div className="text-[0.75rem] font-semibold text-[#101311]">Protected Sync Layer</div>
-            <div className="text-[0.75rem] text-[#3D453D]">
-              Check-ins sync first · Photos follow
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E4E7E2]">
+          <div className="p-5 sm:p-6 space-y-2 bg-[#FFFFFF]">
+            <div className="text-[0.8125rem] font-medium text-[#565F56]">
+              01 · Field mobile app
             </div>
+            <h3 className="text-[1.0625rem] font-semibold text-[#09090B]">Black Carapace Guard</h3>
+            <p className="text-[0.875rem] leading-relaxed text-[#3D453D] m-0">
+              Captures shift check-ins, incident notes, and private in-app site photos with
+              low-glare night workflow and safety overrides.
+            </p>
           </div>
-        </div>
 
-        <div className="md:col-span-4 rounded-[8px] border border-[#232923] bg-[#101311] p-5 text-[#F5F5EF] space-y-2">
-          <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#B5CF84]">
-            Web Portal
+          <div className="p-5 sm:p-6 space-y-2 bg-[#FFFFFF]">
+            <div className="text-[0.8125rem] font-medium text-[#565F56]">
+              02 · Sync &amp; alerts
+            </div>
+            <h3 className="text-[1.0625rem] font-semibold text-[#09090B]">
+              Sync layer (in development)
+            </h3>
+            <p className="text-[0.875rem] leading-relaxed text-[#3D453D] m-0">
+              Offline syncing (in development) queues check-ins ahead of photos when signal drops.
+              Emergency escalation routing is also in development.
+            </p>
           </div>
-          <div className="text-[1.0625rem] font-semibold">Black Carapace Command</div>
-          <p className="text-[0.875rem] text-[#C2C8BC] m-0">
-            Brings gate posts, patrol timelines, exception reviews and incident escalation into one
-            view.
-          </p>
+
+          <div className="p-5 sm:p-6 space-y-2 bg-[#09090B] text-[#F5F5EF]">
+            <div className="text-[0.8125rem] font-medium text-[#B5CF84]">03 · Web portal</div>
+            <h3 className="text-[1.0625rem] font-semibold text-[#F5F5EF]">
+              Black Carapace Command
+            </h3>
+            <p className="text-[0.875rem] leading-relaxed text-[#B8BEB5] m-0">
+              Two-factor sign-in for supervisors (tested internally) to review gate posts, patrol
+              timelines, and shift exceptions.
+            </p>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-2 bg-[#FFFFFF]">
+            <div className="text-[0.8125rem] font-medium text-[#2C4020]">
+              04 · Estate continuity
+            </div>
+            <h3 className="text-[1.0625rem] font-semibold text-[#09090B]">Estate workspace</h3>
+            <p className="text-[0.875rem] leading-relaxed text-[#3D453D] m-0">
+              Retains perimeter boundaries, fixed gate posts, and historical shift logs even when
+              contracted security companies rotate.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -126,14 +77,14 @@ export function WorkflowStageSchematic({
   if (stage === "configure") {
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9CA3AF] border-b border-[#262B30] pb-3">
-          <span className="font-medium text-[#F5F5EF]">01 · Site &amp; Boundary Setup</span>
-          <span className="text-[#B5CF84]">Product preview</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-[#8D948B] border-b border-white/[0.08] pb-3">
+          <span className="font-medium text-[#F5F5EF]">01 · Site &amp; boundary setup</span>
+          <span>Illustrative preview</span>
         </div>
         <CommandMapChart selectedId={mapFocus} onSelect={setMapFocus} compact />
-        <p className="text-[0.8125rem] text-[#C2C8BC] m-0">
-          Supervisors define estate boundaries, fixed gate posts and day/night site references.
-          Active shifts remain locked to their starting rules.
+        <p className="text-[0.875rem] text-[#B8BEB5] m-0">
+          Supervisors define estate boundaries, fixed gate posts, and day/night references. Active
+          shifts stay locked to their starting rules.
         </p>
       </div>
     );
@@ -142,31 +93,31 @@ export function WorkflowStageSchematic({
   if (stage === "assign") {
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9CA3AF] border-b border-[#262B30] pb-3">
-          <span className="font-medium text-[#F5F5EF]">02 · Rosters &amp; Duty Assignment</span>
-          <span className="text-[#B5CF84]">Product preview</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-[#8D948B] border-b border-white/[0.08] pb-3">
+          <span className="font-medium text-[#F5F5EF]">02 · Rosters &amp; duty assignment</span>
+          <span>Illustrative preview</span>
         </div>
         <div className="space-y-2.5">
           {[
-            { post: "Main Gate Post", shift: "18:30 – 06:30", assignment: "Fixed Post Hold" },
-            { post: "North & East Sector", shift: "18:30 – 06:30", assignment: "Roving Patrol" },
-            { post: "Supervisor Oversight", shift: "2-Step Login", assignment: "Verified Access" },
+            { post: "Main Gate Post", shift: "18:30 – 06:30", assignment: "Fixed post hold" },
+            { post: "North & East Sector", shift: "18:30 – 06:30", assignment: "Roving patrol" },
+            { post: "Supervisor oversight", shift: "2-step sign-in", assignment: "Portal access" },
           ].map((row) => (
             <div
               key={row.post}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-[#262B30] bg-[#14171A] px-3.5 py-2.5 text-[0.8125rem]"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-white/[0.08] bg-[#09090B] px-4 py-3 text-[0.875rem]"
             >
               <div>
                 <div className="font-semibold text-[#F5F5EF]">{row.post}</div>
-                <div className="bc-tabular text-[0.75rem] text-[#9CA3AF]">{row.shift}</div>
+                <div className="bc-tabular text-[0.75rem] text-[#8D948B]">{row.shift}</div>
               </div>
-              <span className="text-[0.75rem] font-medium text-[#B5CF84]">{row.assignment}</span>
+              <span className="text-[0.8125rem] font-medium text-[#B5CF84]">{row.assignment}</span>
             </div>
           ))}
         </div>
-        <p className="text-[0.8125rem] text-[#C2C8BC] m-0">
-          Guards see clear shift hours, patrol sectors and gate handover expectations before stepping
-          on duty.
+        <p className="text-[0.875rem] text-[#B8BEB5] m-0">
+          Guards see clear shift hours, patrol sectors, and gate handover duties. Approval-based
+          onboarding and 2FA supervisor login are verified in internal testing.
         </p>
       </div>
     );
@@ -175,33 +126,37 @@ export function WorkflowStageSchematic({
   if (stage === "operate") {
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9CA3AF] border-b border-[#262B30] pb-3">
-          <span className="font-medium text-[#F5F5EF]">03 · Field Execution &amp; Safety</span>
-          <span className="text-[#B5CF84]">Product preview</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-[#8D948B] border-b border-white/[0.08] pb-3">
+          <span className="font-medium text-[#F5F5EF]">03 · Field execution &amp; safety</span>
+          <span>Illustrative preview</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[0.8125rem]">
-          <div className="rounded-[6px] border border-[#262B30] bg-[#14171A] p-3.5 space-y-1">
-            <div className="font-semibold text-[#F5F5EF]">Guided Checks</div>
-            <p className="text-[0.75rem] text-[#9CA3AF] m-0">
-              Unpredictable sector order keeps patrols non-routine.
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[0.875rem]">
+          <div className="rounded-[10px] border border-white/[0.08] bg-[#09090B] p-4 space-y-1">
+            <div className="font-semibold text-[#F5F5EF]">Guided checks</div>
+            <p className="text-[0.8125rem] text-[#B8BEB5] m-0">
+              Non-routine sector sequence keeps patrols varied and clear to review.
             </p>
           </div>
-          <div className="rounded-[6px] border border-[#262B30] bg-[#14171A] p-3.5 space-y-1">
-            <div className="font-semibold text-[#F5F5EF]">Offline Storage</div>
-            <p className="text-[0.75rem] text-[#9CA3AF] m-0">
-              Photos stay private inside the app until signal returns.
+          <div className="rounded-[10px] border border-white/[0.08] bg-[#09090B] p-4 space-y-1">
+            <div className="font-semibold text-[#F5F5EF]">No-flash &amp; private photos</div>
+            <p className="text-[0.8125rem] text-[#B8BEB5] m-0">
+              Discreet night capture keeps photos inside the app, never in personal galleries.
             </p>
           </div>
-          <div className="rounded-[6px] border border-[rgba(181,207,132,0.35)] bg-[rgba(181,207,132,0.08)] p-3.5 space-y-1">
-            <div className="font-semibold text-[#B5CF84]">No-Flash Mode</div>
-            <p className="text-[0.75rem] text-[#D9DDD4] m-0">
-              Discreet night capture protects personal safety.
+          <div className="rounded-[10px] border border-white/[0.08] bg-[#09090B] p-4 space-y-1">
+            <div className="font-semibold text-[#F5F5EF]">
+              Offline syncing <span className="text-[#8D948B] font-normal">(in dev)</span>
+            </div>
+            <p className="text-[0.8125rem] text-[#B8BEB5] m-0">
+              Queues check-ins locally during weak signal and syncs once connection returns.
             </p>
           </div>
-          <div className="rounded-[6px] border border-[rgba(239,68,68,0.38)] bg-[rgba(239,68,68,0.08)] p-3.5 space-y-1">
-            <div className="font-semibold text-[#FCA5A5]">Emergency Help</div>
-            <p className="text-[0.75rem] text-[#D9DDD4] m-0">
-              Stays unlocked with automatic SMS fallback.
+          <div className="rounded-[10px] border border-white/[0.08] bg-[#09090B] p-4 space-y-1">
+            <div className="font-semibold text-[#F5F5EF]">
+              Emergency escalation <span className="text-[#8D948B] font-normal">(in dev)</span>
+            </div>
+            <p className="text-[0.8125rem] text-[#B8BEB5] m-0">
+              Direct alert routing and fallback handling are in active field testing.
             </p>
           </div>
         </div>
@@ -211,14 +166,14 @@ export function WorkflowStageSchematic({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem] text-[#9CA3AF] border-b border-[#262B30] pb-3">
-        <span className="font-medium text-[#F5F5EF]">04 · Supervisor Review &amp; Fairness</span>
-        <span className="text-[#B5CF84]">Product preview</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-[#8D948B] border-b border-white/[0.08] pb-3">
+        <span className="font-medium text-[#F5F5EF]">04 · Supervisor review &amp; fairness</span>
+        <span>Illustrative preview</span>
       </div>
       <ShiftCoverageChart compact />
-      <p className="text-[0.8125rem] text-[#C2C8BC] m-0">
-        Signal outages and delayed uploads are separated clearly from missed checks so fair human
-        reviews preserve full context across a 7-day dispute window.
+      <p className="text-[0.875rem] text-[#B8BEB5] m-0">
+        Signal outages and delayed uploads (offline syncing in development) are separated clearly
+        from missed checks so supervisor reviews preserve full context.
       </p>
     </div>
   );

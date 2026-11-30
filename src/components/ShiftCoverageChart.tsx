@@ -1,10 +1,5 @@
 "use client";
 
-/**
- * Inspired by Bklit UI interactive bar chart architecture (ui.bklit.com)
- * Renders an illustrative 12-hour night shift telemetry chart with keyboard & hover inspection.
- */
-
 import { motion, MotionConfig } from "motion/react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -48,24 +43,21 @@ export function ShiftCoverageChart({
       <div
         style={{ colorScheme: "dark" }}
         className={cn(
-          "rounded-[10px] border border-[#262B30] bg-[#0B0D0E] text-[#F3F4F6] overflow-hidden",
+          "rounded-[12px] border border-white/[0.08] bg-[#0D0F0E] text-[#F5F5EF] overflow-hidden",
           compact ? "p-4 space-y-3" : "p-5 sm:p-6 space-y-4",
           className
         )}
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#262B30] pb-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.07] pb-3.5">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-sm border border-[rgba(181,207,132,0.38)] bg-[rgba(181,207,132,0.12)] px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#B5CF84]">
-                Product preview
-              </span>
-              <span className="text-[0.75rem] text-[#9CA3AF]">
-                Sample overnight shift log · Fictional data
-              </span>
+            <div className="flex flex-wrap items-center gap-2 text-[0.75rem] text-[#8D948B]">
+              <span className="font-medium text-[#B8BEB5]">Illustrative overnight shift log</span>
+              <span>·</span>
+              <span>Offline syncing in development</span>
             </div>
             <h3
               className={cn(
-                "mt-2 font-semibold text-[#F5F5EF]",
+                "mt-1.5 font-semibold text-[#F5F5EF]",
                 compact ? "text-[0.95rem]" : "text-[1.125rem]"
               )}
             >
@@ -73,34 +65,34 @@ export function ShiftCoverageChart({
             </h3>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[0.75rem] text-[#C2C8BC]">
+          <div className="flex flex-wrap items-center gap-3 text-[0.75rem] text-[#B8BEB5]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-[2px] bg-[#B5CF84]" /> Synced live
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[#60A5FA]" /> Queued offline
+              <span className="h-2.5 w-2.5 rounded-[2px] bg-[#93C5FD]" /> Queued offline (in dev)
             </span>
           </div>
         </div>
 
         {/* Active Hour Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-[#262B30] bg-[#14171A] px-3.5 py-2.5 text-[0.8125rem]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-white/[0.07] bg-[#141716] px-3.5 py-2.5 text-[0.8125rem]">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="bc-tabular font-semibold text-[#F5F5EF]">{active.hour} window</span>
-            <span className="text-[#555F55]">·</span>
+            <span className="text-[#8D948B]">·</span>
             <span className="bc-tabular text-[#B5CF84] font-medium">
               {active.verified} live
             </span>
-            <span className="bc-tabular text-[#60A5FA] font-medium">
-              {active.offlineSynced} offline-synced
+            <span className="bc-tabular text-[#93C5FD] font-medium">
+              {active.offlineSynced} offline-queued
             </span>
           </div>
-          <span className="text-[0.75rem] text-[#C2C8BC]">
+          <span className="text-[0.75rem] text-[#B8BEB5]">
             {active.signalNote ?? "Continuous signal · Zero missing intervals"}
           </span>
         </div>
 
-        {/* Bklit-style Interactive Stacked Bar Telemetry Chart */}
+        {/* Interactive Stacked Bar Telemetry Chart */}
         <div className="relative pt-2">
           <div
             aria-hidden="true"
@@ -109,10 +101,10 @@ export function ShiftCoverageChart({
           >
             {[6, 4, 2, 0].map((tick) => (
               <div key={tick} className="flex items-center gap-2">
-                <span className="w-4 text-right bc-tabular text-[0.625rem] text-[#6B7280]">
+                <span className="w-4 text-right bc-tabular text-[0.625rem] text-[#8D948B]">
                   {tick}
                 </span>
-                <div className="h-px flex-1 border-t border-dashed border-[#262B30]" />
+                <div className="h-px flex-1 border-t border-dashed border-white/[0.08]" />
               </div>
             ))}
           </div>
@@ -120,7 +112,7 @@ export function ShiftCoverageChart({
           <div
             role="list"
             aria-label="Hourly night shift patrol checkpoints"
-            className="relative z-10 grid grid-cols-12 items-end gap-1.5 sm:gap-2.5 pl-6"
+            className="relative z-10 grid grid-cols-12 items-end gap-1 sm:gap-2.5 pl-6"
           >
             {SHIFT_HOURS.map((datum, idx) => {
               const isActive = idx === hoveredIdx;
@@ -141,12 +133,12 @@ export function ShiftCoverageChart({
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onFocus={() => setHoveredIdx(idx)}
                     onClick={() => setHoveredIdx(idx)}
-                    aria-label={`${datum.hour}: ${datum.verified} live check-ins, ${datum.offlineSynced} offline synced`}
+                    aria-label={`${datum.hour}: ${datum.verified} live check-ins, ${datum.offlineSynced} offline queued`}
                     style={{ height: trackPx }}
                     className={cn(
-                      "group relative w-full rounded-t-[4px] px-1 sm:px-1.5 transition-colors outline-none flex flex-col justify-end",
+                      "group relative w-full rounded-t-[4px] px-0.5 sm:px-1.5 transition-colors outline-none flex flex-col justify-end",
                       "focus-visible:ring-1 focus-visible:ring-[#B5CF84]",
-                      isActive ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
+                      isActive ? "bg-white/[0.07]" : "hover:bg-white/[0.04]"
                     )}
                   >
                     <div className="w-full flex flex-col justify-end gap-[2px]">
@@ -155,14 +147,14 @@ export function ShiftCoverageChart({
                           initial={{ scaleY: 0.2, opacity: 0.6 }}
                           animate={{ scaleY: 1, opacity: 1 }}
                           transition={{
-                            duration: 0.35,
-                            delay: idx * 0.015,
+                            duration: 0.25,
+                            delay: Math.min(idx * 0.015, 0.05),
                             ease: [0.16, 1, 0.3, 1],
                           }}
                           style={{ height: offlinePx, transformOrigin: "bottom" }}
                           className={cn(
-                            "bc-shift-bar w-full rounded-t-[3px] transition-colors",
-                            isActive ? "bg-[#60A5FA]" : "bg-[#3B82F6]/80"
+                            "w-full rounded-t-[3px] transition-colors",
+                            isActive ? "bg-[#93C5FD]" : "bg-[#60A5FA]/80"
                           )}
                         />
                       )}
@@ -170,24 +162,24 @@ export function ShiftCoverageChart({
                         initial={{ scaleY: 0.2, opacity: 0.6 }}
                         animate={{ scaleY: 1, opacity: 1 }}
                         transition={{
-                          duration: 0.38,
-                          delay: idx * 0.015,
+                          duration: 0.28,
+                          delay: Math.min(idx * 0.015, 0.05),
                           ease: [0.16, 1, 0.3, 1],
                         }}
                         style={{ height: verifiedPx, transformOrigin: "bottom" }}
                         className={cn(
-                          "bc-shift-bar w-full rounded-[2px] transition-colors",
+                          "w-full rounded-[2px] transition-colors",
                           offlinePx === 0 && "rounded-t-[3px]",
-                          isActive ? "bg-[#C5DC98]" : "bg-[#B5CF84]/85"
+                          isActive ? "bg-[#C6DE99]" : "bg-[#B5CF84]/85"
                         )}
                       />
                     </div>
                   </button>
                   <span
                     className={cn(
-                      "bc-tabular text-[0.625rem] transition-colors",
+                      "bc-tabular text-[0.6875rem] transition-colors",
                       idx % 2 === 0 || isActive ? "opacity-100" : "hidden sm:block opacity-75",
-                      isActive ? "text-[#B5CF84] font-semibold" : "text-[#9CA3AF]"
+                      isActive ? "text-[#B5CF84] font-semibold" : "text-[#8D948B]"
                     )}
                   >
                     {datum.hour.slice(0, 2)}

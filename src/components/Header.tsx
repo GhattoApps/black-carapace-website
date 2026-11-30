@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { BrandMark } from "./BrandMark";
 
@@ -8,26 +8,33 @@ const NAV_ITEMS = [
   { label: "Platform", to: "/platform" },
   { label: "Solutions", to: "/solutions" },
   { label: "How it works", to: "/how-it-works" },
+  { label: "Pricing", to: "/#pricing" },
   { label: "About", to: "/about" },
-  { label: "Get in touch", to: "/contact" },
+];
+
+const MOBILE_NAV_ITEMS = [
+  ...NAV_ITEMS,
+  { label: "Request early access", to: "/contact" },
 ];
 
 interface HeaderProps {
   menuOpen: boolean;
   setMenuOpen: (open: boolean) => void;
+  hidden?: boolean;
 }
 
-export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
+export function Header({ menuOpen, setMenuOpen, hidden = false }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [drawerState, setDrawerState] = useState<"open" | "closing">("open");
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -76,26 +83,51 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
     }
   };
 
+  const isHidden = hidden && !menuOpen;
+
+  useEffect(() => {
+    if (isHidden && headerRef.current && document.activeElement instanceof HTMLElement) {
+      if (headerRef.current.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+    }
+  }, [isHidden]);
+
   return (
     <header
-      className="sticky top-0 z-50 border-b transition-[background-color,border-color] duration-150"
+      ref={headerRef}
+      data-scrolled={scrolled ? "true" : "false"}
+      data-hidden={isHidden ? "true" : "false"}
+      inert={isHidden}
+      className="fixed top-0 inset-x-0 z-50 pointer-events-none"
       style={{
-        height: "var(--header-height)",
-        backgroundColor: scrolled ? "rgba(16, 19, 17, 0.97)" : "var(--bc-black)",
-        borderColor: scrolled ? "rgba(245, 245, 239, 0.16)" : "rgba(245, 245, 239, 0.1)",
         paddingInline: "env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px)",
       }}
     >
-      <div className="bc-container flex h-full items-center justify-between gap-6">
+      <div
+        className={[
+          "flex items-center justify-between gap-4",
+          "transition-[max-width,height,transform,opacity,background-color,border-color,box-shadow,border-radius,padding,margin] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isHidden
+            ? "pointer-events-none -translate-y-24 opacity-0 mx-auto max-w-[920px] h-[58px] px-5"
+            : "pointer-events-auto opacity-100",
+          !isHidden && scrolled && !menuOpen
+            ? "mx-3 sm:mx-6 lg:mx-auto max-w-[980px] h-[58px] translate-y-3 rounded-full bg-[#111312]/90 backdrop-blur-xl border border-white/[0.12] ring-1 ring-black/15 px-4 sm:px-5 shadow-[0_16px_40px_-12px_rgba(9,9,11,0.38),inset_0_1px_0_rgba(255,255,255,0.1)]"
+            : !isHidden
+              ? "mx-auto max-w-[1200px] h-[76px] translate-y-0 rounded-none bg-transparent border border-transparent px-5 sm:px-8 lg:px-10"
+              : "",
+        ].join(" ")}
+      >
         <Link
           to="/"
-          className="inline-flex min-h-[44px] items-center rounded-sm pr-2 focus-visible:outline-offset-4"
+          onClick={() => closeMenu(false)}
+          className="inline-flex min-h-[44px] items-center rounded-full pr-2 shrink-0 focus-visible:outline-offset-4"
           aria-label="Black Carapace homepage"
         >
           <BrandMark tone="dark" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = currentPath === item.to;
             return (
@@ -104,15 +136,17 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
                 to={item.to}
                 aria-current={isActive ? "page" : undefined}
                 className={[
-                  "relative inline-flex min-h-[44px] items-center text-[0.9375rem] font-medium transition-colors duration-150",
-                  isActive ? "text-[#F5F5EF]" : "text-[#C2C8BC] hover:text-[#F5F5EF]",
+                  "relative inline-flex min-h-[44px] items-center px-3 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-colors duration-150",
+                  isActive
+                    ? "text-[#F5F5EF] bg-white/[0.06]"
+                    : "text-[#B8BEB5] hover:text-[#F5F5EF] hover:bg-white/[0.04]",
                 ].join(" ")}
               >
                 <span>{item.label}</span>
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-[10px] h-[1.5px] bg-[#B5CF84]"
+                    className="ml-2 h-1.5 w-1.5 rounded-full bg-[#B5CF84]"
                   />
                 )}
               </Link>
@@ -120,30 +154,54 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           {siteConfig.appSignInUrl && (
             <a
               href={siteConfig.appSignInUrl}
-              className="inline-flex min-h-[44px] items-center px-3 text-[0.875rem] font-medium text-[#C2C8BC] hover:text-[#F5F5EF] transition-colors duration-150"
+              className="inline-flex min-h-[44px] items-center px-3 text-[0.875rem] font-medium whitespace-nowrap text-[#B8BEB5] hover:text-[#F5F5EF] transition-colors duration-150"
             >
               Sign in
             </a>
           )}
-          <Link to="/contact" className="bc-btn bc-btn-signal bc-btn-sm">
-            Request early access
+          <Link
+            to="/contact"
+            className="group bc-btn bc-btn-primary bc-btn-primary-chip bc-btn-sm whitespace-nowrap"
+          >
+            <span>Request early access</span>
+            <span className="bc-btn-icon-chip" aria-hidden="true">
+              <ArrowUpRight
+                size={13}
+                strokeWidth={2.2}
+                className="transition-transform duration-200 group-hover:translate-x-[0.5px] group-hover:-translate-y-[0.5px]"
+              />
+            </span>
           </Link>
         </div>
 
+        {/* Hamburger Morph Button (< lg) */}
         <button
           ref={menuButtonRef}
           type="button"
-          className="lg:hidden inline-flex h-[44px] w-[44px] items-center justify-center rounded-sm border border-[rgba(245,245,239,0.4)] text-[#F5F5EF] hover:border-[rgba(245,245,239,0.68)] active:scale-[0.96] transition-[border-color,transform] duration-150"
+          className="lg:hidden relative inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-white/[0.16] bg-white/[0.04] text-[#F5F5EF] hover:border-white/[0.3] active:scale-[0.95] transition-[border-color,background-color,transform] duration-150"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          <span className="relative flex h-3.5 w-4 flex-col justify-center" aria-hidden="true">
+            <span
+              className={[
+                "absolute left-0 h-[1.5px] w-4 rounded-full bg-[#F5F5EF] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                menuOpen ? "translate-y-0 rotate-45" : "-translate-y-[4px]",
+              ].join(" ")}
+            />
+            <span
+              className={[
+                "absolute left-0 h-[1.5px] w-4 rounded-full bg-[#F5F5EF] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                menuOpen ? "translate-y-0 -rotate-45" : "translate-y-[4px]",
+              ].join(" ")}
+            />
+          </span>
         </button>
       </div>
 
@@ -153,19 +211,16 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
             aria-hidden="true"
             data-state={drawerState}
             onClick={() => closeMenu(true)}
-            className="bc-drawer-backdrop lg:hidden fixed inset-x-0 bottom-0 top-[var(--header-height)] z-40 bg-[#101311]/75"
+            className="bc-drawer-backdrop pointer-events-auto lg:hidden fixed inset-0 z-40 bg-[#09090B]/70"
           />
           <div
             id="mobile-navigation"
             data-state={drawerState}
-            style={{
-              backgroundColor: "var(--bc-black)",
-              overscrollBehavior: "contain",
-            }}
-            className="bc-drawer-panel lg:hidden fixed inset-x-0 bottom-0 top-[var(--header-height)] z-50 overflow-y-auto"
+            style={{ overscrollBehavior: "contain" }}
+            className="bc-drawer-panel pointer-events-auto lg:hidden fixed inset-0 z-40 overflow-y-auto bg-[#09090B]/95 backdrop-blur-2xl pt-24 pb-10"
           >
-            <nav aria-label="Mobile navigation" className="bc-container py-5 flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => {
+            <nav aria-label="Mobile navigation" className="bc-container flex flex-col gap-1">
+              {MOBILE_NAV_ITEMS.map((item) => {
                 const isActive = currentPath === item.to;
                 return (
                   <Link
@@ -174,27 +229,33 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => closeMenu(false)}
                     className={[
-                      "flex min-h-[48px] items-center justify-between border-b border-[rgba(245,245,239,0.09)] text-[1rem] font-medium transition-colors duration-150",
+                      "flex min-h-[52px] items-center justify-between border-b border-white/[0.08] text-[1.125rem] font-medium transition-colors duration-150",
                       isActive ? "text-[#B5CF84]" : "text-[#F5F5EF] hover:text-[#B5CF84]",
                     ].join(" ")}
                   >
                     <span>{item.label}</span>
+                    {isActive && (
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B5CF84]" />
+                    )}
                   </Link>
                 );
               })}
 
-              <div className="pt-4 flex flex-col gap-3">
+              <div className="pt-6 flex flex-col gap-3">
                 <Link
                   to="/contact"
                   onClick={() => closeMenu(false)}
-                  className="bc-btn bc-btn-signal w-full justify-center"
+                  className="group bc-btn bc-btn-primary bc-btn-primary-chip w-full justify-between px-5"
                 >
-                  Request early access
+                  <span>Request early access</span>
+                  <span className="bc-btn-icon-chip" aria-hidden="true">
+                    <ArrowUpRight size={14} strokeWidth={2.2} />
+                  </span>
                 </Link>
                 {siteConfig.appSignInUrl && (
                   <a
                     href={siteConfig.appSignInUrl}
-                    className="bc-btn bc-btn-outline-light w-full justify-center"
+                    className="bc-btn bc-btn-secondary w-full justify-center"
                   >
                     Sign in to Web Command
                   </a>

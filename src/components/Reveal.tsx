@@ -26,7 +26,7 @@ function getSharedObserver(): IntersectionObserver {
           }
         }
       },
-      { rootMargin: "0px 0px 90px 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px -36px 0px", threshold: 0.05 },
     );
   }
   return sharedObserver;
@@ -52,7 +52,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 
     rafId = window.requestAnimationFrame(() => {
       const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.96) {
+      if (rect.top <= window.innerHeight * 0.94) {
         return;
       }
 
@@ -82,13 +82,13 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
         hidden
           ? {
               opacity: 0,
-              transform: "translate3d(0, 10px, 0)",
-              transition: `opacity 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s, transform 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s`,
+              transform: "translate3d(0, 16px, 0)",
+              transition: `opacity 380ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s, transform 380ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s`,
             }
           : {
               opacity: 1,
               transform: "translate3d(0, 0, 0)",
-              transition: `opacity 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s, transform 260ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s`,
+              transition: `opacity 380ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s, transform 380ms cubic-bezier(0.16, 1, 0.3, 1) ${clampedDelay}s`,
             }
       }
     >
