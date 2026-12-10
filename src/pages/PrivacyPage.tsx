@@ -1,60 +1,17 @@
-import { Link } from "react-router-dom";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { Intro } from "@/components/Marketing";
 
 export function PrivacyPage() {
-  return (
-    <>
-      <section className="relative overflow-hidden bg-[#09090B] text-[#F5F5EF] pt-28 pb-16 sm:pt-36 sm:pb-20 border-b border-white/[0.08]">
-        <HeroBackdrop />
-        <div className="relative z-10 bc-container max-w-4xl space-y-5">
-          <h1 className="text-[2.1rem] sm:text-[3rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#F5F5EF]">
-            Public website privacy notice
-          </h1>
-          <p className="max-w-[58ch] text-[1rem] sm:text-[1.0625rem] leading-relaxed text-[#B8BEB5] m-0">
-            How this pre-release public website handles visitor information.
-          </p>
-        </div>
-      </section>
-
-      <section className="surface-light bg-[#FFFFFF] text-[#09090B] py-16 sm:py-22">
-        <div className="bc-container max-w-3xl space-y-8 text-[1rem] leading-relaxed text-[#3D453D]">
-          <div className="space-y-2.5">
-            <h2 className="text-[1.25rem] font-semibold text-[#09090B]">
-              Separate from operational systems
-            </h2>
-            <p className="m-0">
-              This public website is completely separate from the Black Carapace operational apps.
-              It does not set operational session cookies or access any estate, guard, or resident
-              records.
-            </p>
-          </div>
-
-          <div className="space-y-2.5">
-            <h2 className="text-[1.25rem] font-semibold text-[#09090B]">No advertising trackers</h2>
-            <p className="m-0">
-              We do not use advertising pixels, cross-site tracking cookies, or third-party
-              marketing analytics. All fonts and images are hosted directly with this site.
-            </p>
-          </div>
-
-          <div className="space-y-2.5">
-            <h2 className="text-[1.25rem] font-semibold text-[#09090B]">
-              Early-access enquiry details
-            </h2>
-            <p className="m-0">
-              When no enquiry delivery endpoint is configured (as on this pre-release preview), the{" "}
-              <Link to="/contact" className="bc-link-quiet-light">
-                contact form
-              </Link>{" "}
-              validates your input locally in your browser and generates a copyable summary without
-              transmitting or storing any data. Once a verified enquiry endpoint is connected,
-              submitted business contact details will be used solely to respond to early-access or
-              partnership enquiries. Formal Terms of Service and operational Data Processing
-              Agreements will be published ahead of commercial launch.
-            </p>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <>
+    <Intro title="Website Privacy Policy" summary="How the public Black Carapace website handles visitor and enquiry information." />
+    <div className="site-light surface-light"><div className="site-wrap site-section site-prose">
+      <h2>Scope</h2>
+      <p>This notice covers blackcarapace.com. The public site does not access your app location, emergency contacts, Guard records or estate workspace. Separate app privacy information will be provided before a public release.</p>
+      <h2>Website traffic</h2>
+      <p>Our hosting provider processes ordinary connection and request information to serve and protect the website. The site does not install advertising pixels or marketing analytics. Fonts and product images are hosted with the site.</p>
+      <h2>Enquiries</h2>
+      <p>When online delivery is configured, we use the name, email address and other details you submit to respond to your request. When delivery is unavailable, the form prepares a copyable summary in your browser without sending it.</p>
+      <h2>Questions or requests</h2>
+      <p>Use the <a href="/contact">contact page</a> for questions about this website or to request access to, correction of or deletion of enquiry information. Please keep private incident or emergency information out of the form.</p>
+    </div></div>
+  </>;
 }
