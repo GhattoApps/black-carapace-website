@@ -110,17 +110,7 @@ export function CommandMapChart({
         return;
       }
       started = true;
-      const [
-        echarts,
-        { LinesChart, EffectScatterChart },
-        { GridComponent, TooltipComponent },
-        { CanvasRenderer },
-      ] = await Promise.all([
-        import("echarts/core"),
-        import("echarts/charts"),
-        import("echarts/components"),
-        import("echarts/renderers"),
-      ]);
+      const { init } = await import("./commandMapEcharts");
 
       if (
         disposed ||
@@ -131,9 +121,7 @@ export function CommandMapChart({
         return;
       }
 
-      echarts.use([LinesChart, EffectScatterChart, GridComponent, TooltipComponent, CanvasRenderer]);
-
-      const chart = echarts.init(containerRef.current, undefined, { renderer: "canvas" });
+      const chart = init(containerRef.current, undefined, { renderer: "canvas" });
       chartRef.current = chart;
 
       const buildOption = (activeId: CheckpointId) => {

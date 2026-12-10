@@ -4,10 +4,10 @@ Separate, statically prerendered marketing website for **Black Carapace** (`blac
 
 ## Local Development
 
-Prerequisites: Node.js `>= 22`.
+Use Node.js 24 LTS for builds and local Wrangler commands.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -26,21 +26,46 @@ Preview serves at `http://127.0.0.1:4173`.
 
 ## Environment Configuration
 
-Copy `.env.example` to `.env` only when configuring verified production targets:
+For local builds, copy `.env.example` to `.env.local`. Production builds also read `.env.production` and exported shell variables, with shell variables taking precedence. Set production values in Cloudflare under **Settings → Build → Build variables and secrets**. All `VITE_*` values are public and may be embedded in browser assets. Keep tokens, passwords and private webhook URLs in server-side secrets.
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
 | `VITE_SITE_URL` | *(empty)* | Canonical public origin (e.g. `https://blackcarapace.com`). When set, builds canonical tags and `dist/sitemap.xml`. |
 | `VITE_APP_SIGNIN_URL` | *(empty)* | Destination for the discreet header `Sign in` link (e.g. `https://app.blackcarapace.com`). Hidden when empty. |
-| `VITE_CONTACT_ENDPOINT` | *(empty)* | Verified enquiry POST endpoint (e.g. `/api/enquiries`). When empty, the contact form never fakes submission and offers a validated enquiry summary copy fallback. |
+| `VITE_CONTACT_ENDPOINT` | *(empty)* | Verified enquiry POST endpoint. Leave empty on Workers Static Assets to use the validated copy fallback, or set a separate HTTPS endpoint that allows the site origin. Use `/api/enquiries` only with the Pages Function. |
 | `VITE_ALLOW_INDEXING` | `false` | Pre-release guardrail. Keeps `noindex, nofollow` and `Disallow: /` until set explicitly to `true`. |
 | `VITE_SOCIAL_LINKS_JSON` | *(empty)* | Optional JSON array of verified social links (`[{"label":"…","href":"https://…"}]`). |
 
-## Proposed Deployment Architecture
+## Cloudflare Workers GitHub Deployment
 
-- **Public Marketing (`blackcarapace.com`):** Deploy the static `dist/` directory to Cloudflare Pages (or equivalent static CDN). Keep completely separate from `app.blackcarapace.com` so the public site has zero access to `__Host-` session cookies, operational databases, or API secrets.
-- **Optional Enquiry Function (`functions/api/enquiries.ts`):** Included as a Cloudflare Pages Function scaffold with input validation and honeypot filtering. Requires configuring `CONTACT_FORWARD_WEBHOOK` in Cloudflare Pages secrets and setting `VITE_CONTACT_ENDPOINT=/api/enquiries`.
-- **Do not deploy publicly or modify DNS** without explicit authorization and completion of the items below.
+Connect the standalone `GhattoApps/black-carapace-website` repository in Workers Builds. Use these production settings:
+
+| Dashboard setting | Value |
+| :--- | :--- |
+| Worker name | `black-carapace-website` (must match `wrangler.jsonc`) |
+| Production branch | `main` |
+| Root directory | Repository root (`/`, or leave the field blank) |
+| Build command | `npm ci --include=dev && npm run build` |
+| Deploy command | `npx wrangler deploy --config wrangler.jsonc` |
+| Build variable | `SKIP_DEPENDENCY_INSTALL=1` |
+| Build variable | `NODE_VERSION=24` |
+| Build variable | `VITE_SITE_URL=https://blackcarapace.com` |
+| Build variable | `VITE_ALLOW_INDEXING=false` until search indexing is approved |
+| Optional build variables | Leave `VITE_APP_SIGNIN_URL`, `VITE_CONTACT_ENDPOINT` and `VITE_SOCIAL_LINKS_JSON` unset until the corresponding values are verified |
+
+Wrangler uploads the built `dist/` directory. The explicit config skips framework detection, serves clean URLs without trailing slashes and returns HTTP 404 for missing paths. The SSR bundle is temporary build output. For a local Workers preview and a deployment dry run:
+
+```sh
+npm ci --include=dev
+VITE_SITE_URL=https://blackcarapace.com npm run build
+npx wrangler dev --config wrangler.jsonc --ip 127.0.0.1 --port 8787
+# In a separate terminal
+npx wrangler deploy --config wrangler.jsonc --dry-run
+```
+
+### Existing Cloudflare Pages workflow
+
+The same build still produces `dist/` for the existing Pages project or another static host. On Pages, retain the existing Pages build settings and use `dist` as the build output directory. The optional `functions/api/enquiries.ts` handler is a Pages Function. To enable it on Pages, set the private runtime secret `CONTACT_FORWARD_WEBHOOK` and the public build variable `VITE_CONTACT_ENDPOINT=/api/enquiries`.
 
 ## Outstanding External Requirements
 
@@ -49,4 +74,4 @@ Copy `.env.example` to `.env` only when configuring verified production targets:
 3. **Web Command Sign-In URL:** Set `VITE_APP_SIGNIN_URL` once `https://app.blackcarapace.com` is live.
 4. **Commissioned Photography:** Replace conceptual pre-release imagery in `public/images/` with real commissioned site/brand photography when available.
 5. **Legal Review:** Publish formal Privacy Policy and Terms of Service content before commercial launch.
-6. **Search Indexing Switch:** Set `VITE_ALLOW_INDEXING=true` and `VITE_SITE_URL=https://blackcarapace.com` only when ready for public search engines.
+6. **Search Indexing Switch:** Set `VITE_ALLOW_INDEXING=true` when ready for public search engines.

@@ -32,7 +32,7 @@ const criticalFonts = emittedAssets
   .join("\n    ");
 
 const template = fs.readFileSync(TEMPLATE_PATH, "utf-8");
-const { render } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, siteConfig } = await import(pathToFileURL(SSR_ENTRY).href);
 
 for (const route of ROUTES) {
   const { html, head } = render(route);
@@ -52,11 +52,10 @@ for (const route of ROUTES) {
 }
 
 // Generate robots.txt respecting pre-release indexing guardrail
-const allowIndexing = process.env.VITE_ALLOW_INDEXING === "true";
-const siteUrl = (process.env.VITE_SITE_URL || "").trim().replace(/\/+$/, "");
+const { allowIndexing, siteUrl } = siteConfig;
 
 const robotsLines = allowIndexing
-  ? ["User-agent: *", "Allow: /", siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml` : ""]
+  ? ["User-agent: *", "Allow: /", siteUrl ? `Sitemap: ${new URL("/sitemap.xml", siteUrl)}` : ""]
   : ["User-agent: *", "Disallow: /"];
 
 fs.writeFileSync(
@@ -67,7 +66,7 @@ fs.writeFileSync(
 
 if (siteUrl) {
   const sitemapEntries = ROUTES.map(
-    (route) => `  <url>\n    <loc>${siteUrl}${route === "/" ? "/" : route}</loc>\n  </url>`,
+    (route) => `  <url>\n    <loc>${new URL(route, siteUrl)}</loc>\n  </url>`,
   ).join("\n");
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;
   fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), sitemapXml, "utf-8");

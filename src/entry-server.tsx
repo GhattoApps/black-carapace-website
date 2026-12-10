@@ -4,6 +4,8 @@ import { StaticRouter } from "react-router-dom";
 import { buildHeadTags } from "@/lib/seo";
 import { App } from "./App";
 
+export { siteConfig } from "@/lib/config";
+
 export function render(url: string) {
   const html = renderToString(
     <StrictMode>

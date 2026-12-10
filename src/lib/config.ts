@@ -1,17 +1,8 @@
+/// <reference types="vite/client" />
+
 export interface SocialLink {
   label: string;
   href: string;
-}
-
-function readEnv(key: string): string {
-  const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
-  if (env && typeof env[key] === "string") {
-    return env[key]!.trim();
-  }
-  if (typeof process !== "undefined" && process.env && typeof process.env[key] === "string") {
-    return process.env[key]!.trim();
-  }
-  return "";
 }
 
 function parseSafeHttpsUrl(raw: string): string | null {
@@ -46,9 +37,9 @@ function parseSocialLinks(raw: string): SocialLink[] {
 }
 
 export const siteConfig = {
-  siteUrl: parseSafeHttpsUrl(readEnv("VITE_SITE_URL")),
-  appSignInUrl: parseSafeHttpsUrl(readEnv("VITE_APP_SIGNIN_URL")),
-  contactEndpoint: readEnv("VITE_CONTACT_ENDPOINT"),
-  allowIndexing: readEnv("VITE_ALLOW_INDEXING") === "true",
-  socialLinks: parseSocialLinks(readEnv("VITE_SOCIAL_LINKS_JSON")),
+  siteUrl: parseSafeHttpsUrl(import.meta.env.VITE_SITE_URL?.trim() ?? ""),
+  appSignInUrl: parseSafeHttpsUrl(import.meta.env.VITE_APP_SIGNIN_URL?.trim() ?? ""),
+  contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ?? "",
+  allowIndexing: import.meta.env.VITE_ALLOW_INDEXING?.trim() === "true",
+  socialLinks: parseSocialLinks(import.meta.env.VITE_SOCIAL_LINKS_JSON?.trim() ?? ""),
 };
