@@ -23,6 +23,7 @@ const INITIAL_VALUES: FormValues = {
 };
 
 const ROLE_OPTIONS = [
+  "Individual or family",
   "Residential estate",
   "Private security company",
   "Property management",
@@ -32,13 +33,20 @@ const ROLE_OPTIONS = [
 
 const ENQUIRY_OPTIONS = [
   "Early access",
+  "Business enquiry",
   "Site pilot discussion",
   "Security provider partnership",
   "General question",
 ];
 
-export function ContactForm() {
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+export function ContactForm({ interest }: { interest?: "personal" | "business" }) {
+  const [values, setValues] = useState<FormValues>(() => {
+    if (interest === "personal") {
+      return { ...INITIAL_VALUES, roleType: "Individual or family", enquiryType: "Early access" };
+    }
+    if (interest === "business") return { ...INITIAL_VALUES, enquiryType: "Business enquiry" };
+    return INITIAL_VALUES;
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [status, setStatus] = useState<
     | { kind: "idle" }
@@ -61,10 +69,10 @@ export function ContactForm() {
     }
     const email = data.workEmail.trim();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      next.workEmail = "Please enter a valid work email.";
+      next.workEmail = "Please enter a valid email address.";
     }
-    if (!data.organization.trim()) {
-      next.organization = "Please enter your estate or company name.";
+    if (data.roleType !== "Individual or family" && data.organization.trim().length < 2) {
+      next.organization = "Please enter an estate or organization, or choose Individual or family.";
     }
     if (!data.roleType) {
       next.roleType = "Please choose an organization type.";
@@ -86,8 +94,8 @@ export function ContactForm() {
     return [
       "Black Carapace Enquiry Summary",
       `Full name: ${data.fullName.trim()}`,
-      `Work email: ${data.workEmail.trim()}`,
-      `Estate or company: ${data.organization.trim()}`,
+      `Email: ${data.workEmail.trim()}`,
+      data.organization.trim() ? `Estate or organization: ${data.organization.trim()}` : null,
       `Organization type: ${data.roleType}`,
       `Topic: ${data.enquiryType}`,
       data.message.trim() ? `Message: ${data.message.trim()}` : null,
@@ -128,7 +136,7 @@ export function ContactForm() {
         body: JSON.stringify({
           fullName: values.fullName.trim(),
           workEmail: values.workEmail.trim(),
-          organization: values.organization.trim(),
+          organization: values.organization.trim() || "Individual or family",
           roleType: values.roleType,
           enquiryType: values.enquiryType,
           message: values.message.trim(),
@@ -185,7 +193,7 @@ export function ContactForm() {
       {!hasEndpoint && (
         <div className="rounded-[10px] border border-[#D8DDD5] bg-[#F7F8F5] p-4 space-y-1">
           <p className="text-[0.875rem] font-semibold text-[#09090B] m-0">
-            Online delivery is not active on this preview.
+            Online delivery is currently unavailable.
           </p>
           <p className="text-[0.8125rem] leading-relaxed text-[#3D453D] m-0">
             Submitting this form validates your details locally and generates a copyable summary
@@ -245,7 +253,7 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="workEmail" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
-              Work email
+              Email address
             </label>
             <input
               id="workEmail"
@@ -255,7 +263,7 @@ export function ContactForm() {
               autoComplete="email"
               aria-required="true"
               spellCheck={false}
-              placeholder="name@company.com"
+              placeholder="name@example.com"
               value={values.workEmail}
               aria-invalid={Boolean(errors.workEmail)}
               aria-describedby={errors.workEmail ? "workEmail-error" : undefined}
@@ -277,14 +285,14 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="organization" className="block text-[0.875rem] font-medium text-[#09090B] mb-1.5">
-            Estate or company name
+            Estate or organization (optional for individuals)
           </label>
           <input
             id="organization"
             name="organization"
             type="text"
             autoComplete="organization"
-            aria-required="true"
+            aria-required={values.roleType !== "Individual or family"}
             placeholder="e.g. Oakridge Estate or Sentinel Security"
             value={values.organization}
             aria-invalid={Boolean(errors.organization)}
