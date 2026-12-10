@@ -1,4 +1,6 @@
 import { Route, Routes } from "react-router-dom";
+import { articles } from "@/content/articles";
+import { ArticlePage, BlogPage } from "@/pages/BlogPage";
 import { Layout } from "@/components/Layout";
 import { HomePage } from "@/pages/HomePage";
 import { ProductPage } from "@/pages/ProductPage";
@@ -25,6 +27,8 @@ export function App() {
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/privacy" element={<PrivacyPage />} />
     <Route path="/terms" element={<TermsPage />} />
+    <Route path="/blog" element={<BlogPage />} />
+    {articles.map((article) => <Route key={article.path} path={article.path} element={<ArticlePage article={article} />} />)}
     <Route path="*" element={<NotFoundPage />} />
   </Routes></Layout>;
 }
