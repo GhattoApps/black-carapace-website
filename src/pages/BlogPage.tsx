@@ -12,13 +12,13 @@ export function BlogPage() {
       <div className="site-wrap site-section blog-feed">
         <h2>Latest articles</h2>
         {articles.map((article) => <article key={article.slug} className="site-split blog-preview">
-          <a href={article.path} className="blog-image-link" tabIndex={-1} aria-hidden="true"><img src={article.cover} alt="" width="1440" height="966" loading="lazy" /></a>
+          <img src={article.cover} alt={article.coverAlt} width={article.coverWidth} height={article.coverHeight} loading="lazy" />
           <div>
             <p className="site-label">{article.category}</p>
             <h3><a href={article.path}>{article.title}</a></h3>
             <ArticleDetails article={article} />
             <p>{article.description}</p>
-            <TextLink href={article.path}>Read the launch article</TextLink>
+            <TextLink href={article.path}>Read article</TextLink>
           </div>
         </article>)}
       </div>
@@ -38,7 +38,7 @@ export function ArticlePage({ article }: { article: Article }) {
     </div>
     <div className="site-light surface-light">
       <div className="site-wrap site-section site-prose article-prose">
-        <img src={article.cover} alt={article.coverAlt} width="1440" height="966" loading="lazy" />
+        <img src={article.cover} alt={article.coverAlt} width={article.coverWidth} height={article.coverHeight} loading="lazy" />
         <article.Content />
         {related.length > 0 && <aside aria-labelledby="related-title"><h2 id="related-title">Related articles</h2><ul>{related.map((item) => <li key={item.slug}><a href={item.path}>{item.title}</a></li>)}</ul></aside>}
         <TextLink href="/blog">All articles</TextLink>

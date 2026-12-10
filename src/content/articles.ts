@@ -10,6 +10,8 @@ interface ArticleMeta {
   category: string;
   cover: string;
   coverAlt: string;
+  coverWidth: number;
+  coverHeight: number;
   socialImage: string;
   related?: string[];
 }
@@ -28,6 +30,9 @@ export const articles = Object.entries(modules).map(([file, article]) => {
   const required = ["title", "description", "author", "authorPath", "published", "category", "cover", "coverAlt", "socialImage"] as const;
   if (!metadata || required.some((key) => !metadata[key]?.trim())) {
     throw new Error(`Missing article metadata: ${slug}`);
+  }
+  if (![metadata.coverWidth, metadata.coverHeight].every((value) => Number.isInteger(value) && value > 0)) {
+    throw new Error(`Invalid article cover dimensions: ${slug}`);
   }
   if (!validDate(metadata.published) || (metadata.modified && (!validDate(metadata.modified) || metadata.modified < metadata.published))) {
     throw new Error(`Invalid publication or modification date: ${slug}`);

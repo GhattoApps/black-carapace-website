@@ -37,9 +37,7 @@ function parseSocialLinks(raw: string): SocialLink[] {
 }
 
 export const siteConfig = {
-  siteUrl: parseSafeHttpsUrl(import.meta.env.VITE_SITE_URL?.trim() ?? ""),
   appSignInUrl: parseSafeHttpsUrl(import.meta.env.VITE_APP_SIGNIN_URL?.trim() ?? ""),
   contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ?? "",
-  allowIndexing: import.meta.env.VITE_ALLOW_INDEXING?.trim() === "true",
   socialLinks: parseSocialLinks(import.meta.env.VITE_SOCIAL_LINKS_JSON?.trim() ?? ""),
 };

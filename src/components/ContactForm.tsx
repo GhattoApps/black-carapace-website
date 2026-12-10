@@ -1,4 +1,4 @@
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, LoaderCircle } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 
@@ -58,6 +58,9 @@ export function ContactForm({ interest }: { interest?: "personal" | "business" }
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
   const [liveNotice, setLiveNotice] = useState("");
+
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   const formRef = useRef<HTMLFormElement>(null);
   const hasEndpoint = Boolean(siteConfig.contactEndpoint);
@@ -206,7 +209,8 @@ export function ContactForm({ interest }: { interest?: "personal" | "business" }
         All fields are required unless marked optional.
       </p>
 
-      <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
+      <noscript><p>Enable JavaScript to prepare or send your enquiry.</p></noscript>
+      <form ref={formRef} method="post" onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Honeypot anti-spam field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="companyWebsite">Company website</label>
@@ -419,7 +423,7 @@ export function ContactForm({ interest }: { interest?: "personal" | "business" }
         <div className="pt-1">
           <button
             type="submit"
-            disabled={status.kind === "submitting"}
+            disabled={!ready || status.kind === "submitting"}
             aria-busy={status.kind === "submitting"}
             className="bc-btn bc-btn-dark w-full sm:w-auto disabled:opacity-65"
           >

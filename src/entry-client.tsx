@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { hydrateRoot, createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import "@fontsource/manrope/latin-500.css";
 import "@fontsource/manrope/latin-600.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
@@ -27,7 +26,7 @@ const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 if (
   rootEl.hasChildNodes() &&
   rootEl.innerHTML.trim() !== "<!--app-html-->" &&
-  prerenderRoute === currentPath
+  (prerenderRoute === currentPath || prerenderRoute === "/404")
 ) {
   hydrateRoot(rootEl, app);
 } else {

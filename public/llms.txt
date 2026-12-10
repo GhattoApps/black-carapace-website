@@ -1,0 +1,20 @@
+# Black Carapace
+
+> Personal safety. Professional security. One connected platform. Black Carapace is developing two distinct mobile apps for Nigeria. Neither has a verified public release.
+
+Black Carapace is the free public app planned for individuals, families, property owners and estate residents. Estate membership is optional. Its planned tools include personal SOS, emergency contacts, consent-based location sharing and safety check-in timers.
+
+Black Carapace Pro is the professional app planned for Guards, Supervisors, security companies and authorized estate or property managers. Its scope includes shifts, patrol routing, GPS checkpoints, photographic evidence, incident coordination, estate mapping, appraisals, AI-assisted reviews and Web Command.
+
+Approved membership in a participating estate can connect residents and authorized security teams through eligible assistance and privacy-protected reporting workflows. Availability and connectivity affect response. Neither app guarantees emergency assistance.
+
+## Public product information
+
+- [Personal Safety](https://blackcarapace.com/personal-safety): Free public application and planned personal safety workflows.
+- [Professional Security](https://blackcarapace.com/professional-security): Professional application and planned security operations workflows.
+- [How it works](https://blackcarapace.com/how-it-works): The role of approved estate membership and consent.
+- [Platform and development status](https://blackcarapace.com/platform#development-status): Internal testing, development and planned capabilities.
+- [Pricing](https://blackcarapace.com/pricing): Free personal plan and indicative professional plans.
+- [Launch article](https://blackcarapace.com/blog/introducing-black-carapace): Why Black Carapace is developing two connected applications.
+- [About](https://blackcarapace.com/about): The team’s purpose and public product description.
+- [Contact](https://blackcarapace.com/contact): Early access and business enquiries.

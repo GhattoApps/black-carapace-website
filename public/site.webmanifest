@@ -1,0 +1,15 @@
+{
+  "name": "Black Carapace",
+  "short_name": "Black Carapace",
+  "description": "Public website for Black Carapace and Black Carapace Pro",
+  "lang": "en-NG",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#101311",
+  "theme_color": "#101311",
+  "icons": [
+    { "src": "/brand/personal-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/personal-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

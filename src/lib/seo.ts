@@ -1,130 +1,130 @@
+import { products, productFaqs } from "@/content/products";
 import { siteConfig } from "./config";
+import { getPublicRoute, type PublicRoute } from "./routes";
 
-export interface RouteMeta {
-  path: string;
-  title: string;
-  description: string;
-  ogType?: "website" | "article";
+export const canonicalOrigin = "https://blackcarapace.com";
+
+const url = (path: string) => new URL(path, canonicalOrigin).href;
+const organizationId = url("/#organization");
+const websiteId = url("/#website");
+const defaultImage = "/brand/website-social.png";
+
+export interface SeoOptions {
+  indexable: boolean;
+  googleVerification?: string;
+  bingVerification?: string;
 }
 
-export const ROUTE_META: Record<string, RouteMeta> = {
-  "/": {
-    path: "/",
-    title: "Black Carapace — A clear record of every security shift",
-    description:
-      "Guards log patrols, incidents, and shift handovers, supervisors review the timeline, and estates keep the record even when security providers change.",
-    ogType: "website",
-  },
-  "/platform": {
-    path: "/platform",
-    title: "Platform — Black Carapace",
-    description:
-      "See how the Guard mobile app, Supervisor web portal, estate setup and planned resident updates connect in one security operations platform.",
-    ogType: "website",
-  },
-  "/solutions": {
-    path: "/solutions",
-    title: "Solutions — Black Carapace",
-    description:
-      "Built for residential estates, private security companies and property managers seeking calmer coordination and verifiable daily records.",
-    ogType: "website",
-  },
-  "/how-it-works": {
-    path: "/how-it-works",
-    title: "How It Works — Black Carapace",
-    description:
-      "Four practical stages — configure, assign, operate and review — connecting field patrols with authorized oversight.",
-    ogType: "website",
-  },
-  "/about": {
-    path: "/about",
-    title: "About — Black Carapace",
-    description:
-      "Our mission, vision and principles for building practical technology that supports the people who protect communities.",
-    ogType: "website",
-  },
-  "/contact": {
-    path: "/contact",
-    title: "Get in Touch — Black Carapace",
-    description:
-      "Start a conversation about piloting Black Carapace for your residential estate, security company or property management team.",
-    ogType: "website",
-  },
-  "/privacy": {
-    path: "/privacy",
-    title: "Privacy Information — Black Carapace",
-    description:
-      "How the Black Carapace pre-release public website handles visitor information.",
-    ogType: "website",
-  },
-};
-
-export function getRouteMeta(pathname: string): RouteMeta {
-  const normalized = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
-  return ROUTE_META[normalized] ?? ROUTE_META["/"];
+function escapeHtml(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+function schemaFor(route: PublicRoute) {
+  const schema = { "@context": "https://schema.org" };
+  const organization = {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: "Black Carapace",
+    url: url("/"),
+    logo: { "@type": "ImageObject", url: url("/brand/personal-512.png"), width: 512, height: 512 },
+    ...(siteConfig.socialLinks.length ? { sameAs: siteConfig.socialLinks.map(({ href }) => href) } : {}),
+  };
+  const entries: Record<string, unknown>[] = [{ ...schema, ...organization }];
+  if (route.path === "/") {
+    entries.push({
+      ...schema, "@type": "WebSite", "@id": websiteId,
+      name: "Black Carapace", url: url("/"), inLanguage: "en-NG", publisher: { "@id": organizationId },
+    }, {
+      ...schema, "@type": "FAQPage",
+      mainEntity: productFaqs.map(({ question, answer }) => ({
+        "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    });
+  } else {
+    const path = [{ name: "Home", path: "/" }];
+    if (route.article) path.push({ name: "Blog", path: "/blog" });
+    path.push({ name: route.label, path: route.path });
+    entries.push({
+      ...schema, "@type": "BreadcrumbList",
+      itemListElement: path.map((item, i) => ({
+        "@type": "ListItem", position: i + 1, name: item.name, item: url(item.path),
+      })),
+    });
+  }
+  if (route.product) {
+    const product = products[route.product];
+    entries.push({
+      ...schema, "@type": "SoftwareApplication", "@id": url(`${route.path}#app`),
+      name: product.name, description: product.description, url: url(route.path),
+      applicationCategory: route.product === "personal" ? "LifestyleApplication" : "BusinessApplication",
+      creativeWorkStatus: "In development",
+      ...(route.product === "personal" ? { isAccessibleForFree: true } : {}),
+      publisher: { "@id": organizationId }, image: url(product.image),
+    });
+  }
+  if (route.article) {
+    const article = route.article;
+    entries.push({
+      ...schema, "@type": "BlogPosting",
+      headline: article.title, description: article.description, articleSection: article.category,
+      mainEntityOfPage: url(article.path), image: url(article.socialImage),
+      datePublished: article.published, dateModified: article.modified ?? article.published,
+      author: { "@type": "Organization", name: article.author, url: url(article.authorPath) },
+      publisher: { "@id": organizationId }, inLanguage: "en-NG",
+    });
+  }
+  return entries;
 }
 
-export function buildHeadTags(pathname: string): string {
-  const meta = getRouteMeta(pathname);
-  const robots = siteConfig.allowIndexing ? "index, follow" : "noindex, nofollow";
-  const canonicalUrl = siteConfig.siteUrl ? new URL(meta.path, siteConfig.siteUrl).toString() : null;
-  const ogImageUrl = siteConfig.siteUrl
-    ? new URL("/images/og-image.png", siteConfig.siteUrl).toString()
-    : "/images/og-image.png";
-
-  const structuredData = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "Black Carapace",
-      description:
-        "Connected security operations platform designed for residential estates, private security companies and property managers.",
-      ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Black Carapace",
-      applicationCategory: "SecurityApplication",
-      operatingSystem: "Android, iOS, Web",
-      description:
-        "Security operations platform connecting field guard workflows, supervisor oversight, estate setup and verifiable patrol records.",
-    },
-  ];
-
+export function buildHeadTags(path: string, options: SeoOptions) {
+  const route = getPublicRoute(path);
+  const title = escapeHtml(route?.title ?? "Page not found | Black Carapace");
   const tags = [
-    `<title>${escapeHtml(meta.title)}</title>`,
-    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
-    `<meta name="bc-prerender-route" content="${escapeHtml(meta.path)}" />`,
-    `<meta name="robots" content="${robots}" />`,
-    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
-    `<meta property="og:type" content="${meta.ogType ?? "website"}" />`,
-    `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`,
+    `<title>${title}</title>`,
+    `<meta name="bc-prerender-route" content="${escapeHtml(route?.path ?? "/404")}" />`,
+  ];
+  if (!route || !options.indexable) tags.push('<meta name="robots" content="noindex, follow" />');
+  if (!route) return tags.join("\n    ");
+
+  const description = escapeHtml(route.description);
+  const canonical = escapeHtml(url(route.path));
+  const image = escapeHtml(url(route.socialImage ?? defaultImage));
+  const imageAlt = route.article ? "Black Carapace launch article with both mobile app previews" :
+    route.product ? `${products[route.product].name} pre-release mobile app previews` :
+    "Black Carapace with pre-release previews of both mobile applications";
+  tags.push(
+    `<meta name="description" content="${description}" />`,
+    `<link rel="canonical" href="${canonical}" />`,
+    `<meta property="og:site_name" content="Black Carapace" />`,
+    `<meta property="og:locale" content="en_NG" />`,
+    `<meta property="og:type" content="${route.article ? "article" : "website"}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:type" content="image/png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />`,
-  ];
-
-  if (canonicalUrl) {
-    tags.push(`<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
-    tags.push(`<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`);
-  }
-
-  tags.push(
-    `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`,
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />`,
   );
-
+  if (route.article) {
+    tags.push(
+      `<meta property="article:published_time" content="${route.article.published}" />`,
+      `<meta property="article:modified_time" content="${route.lastmod}" />`,
+      `<meta property="article:section" content="${escapeHtml(route.article.category)}" />`,
+    );
+  }
+  if (route.path === "/" && options.indexable) {
+    for (const [name, value] of [["google-site-verification", options.googleVerification], ["msvalidate.01", options.bingVerification]]) {
+      if (value) tags.push(`<meta name="${name}" content="${escapeHtml(value)}" />`);
+    }
+  }
+  tags.push(`<script type="application/ld+json">${JSON.stringify(schemaFor(route)).replaceAll("<", "\\u003c")}</script>`);
   return tags.join("\n    ");
 }

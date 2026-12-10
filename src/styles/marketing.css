@@ -57,7 +57,7 @@ body { background: var(--night); color: var(--paper); }
 .site-split p + .site-link, .site-product-blurb p + .site-link { margin-top: 14px; }
 
 .site-hero { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); min-height: 630px; gap: clamp(16px, 3vw, 48px); align-items: center; padding-block: clamp(30px, 5vw, 70px); }
-.site-hero-copy h1 { font-size: clamp(2.55rem, 4.55vw, 4.45rem); line-height: 1.04; letter-spacing: -.065em; font-weight: 600; text-wrap: initial; }
+.site-hero-copy h1 { font-size: clamp(2.4rem, 3.45vw, 3.5rem); line-height: 1.04; letter-spacing: -.065em; font-weight: 600; text-wrap: initial; }
 .site-hero-copy h1 span { color: var(--sage); }
 .site-hero-copy > p { max-width: 41ch; margin: 24px 0 24px; color: var(--quiet); font-size: clamp(1rem, 1.5vw, 1.125rem); }
 .site-hero-copy > .release-note { font-size: .875rem; color: var(--quiet); margin: 16px 0 0; }
@@ -157,8 +157,9 @@ body { background: var(--night); color: var(--paper); }
 @media (max-width: 620px) {
   .site-header-inner { min-height: 64px; }
   .site-hero { padding-block: 40px 28px; }
-  .site-hero-copy h1 { font-size: clamp(1.95rem, 8.1vw, 3rem); }
+  .site-hero-copy h1 { font-size: clamp(1.6rem, 8.1vw, 3rem); }
   .site-hero-copy > p { margin-block: 16px; }
+  .site-hero .site-action.secondary { padding-inline: 0; border-color: transparent; background: transparent; }
   .site-hero-copy > .release-note { margin-bottom: 0; }
   .hero-visual { aspect-ratio: 1.04; }
   .hero-device { width: 36%; }
