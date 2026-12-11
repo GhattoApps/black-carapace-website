@@ -40,6 +40,7 @@ Set the environment values in **Settings → Build → Build variables and secre
 | `VITE_ALLOW_INDEXING` | Set `true` on the approved production deploy. Leave unset or false for previews and other non-production builds. |
 | `VITE_GOOGLE_SITE_VERIFICATION`, `VITE_BING_SITE_VERIFICATION` | Optional public ownership verification values emitted on the production homepage only. |
 | `VITE_APP_SIGNIN_URL` | Optional verified HTTPS Web Command sign-in link. |
+| `VITE_PERSONAL_APP_STORE_URL`, `VITE_PERSONAL_GOOGLE_PLAY_URL`, `VITE_PRO_APP_STORE_URL`, `VITE_PRO_GOOGLE_PLAY_URL` | Optional public listing URLs. Set only after confirming the listing’s publisher, app, and platform. Unset or invalid values show an unavailable badge. |
 | `VITE_CONTACT_ENDPOINT` | Optional approved enquiry POST endpoint. Without an endpoint the form prepares a copyable summary and sends nothing. |
 | `VITE_SOCIAL_LINKS_JSON` | Optional JSON array of verified profiles, each with `label` and HTTPS `href`. |
 | `INDEXNOW_KEY` | Optional key for the public IndexNow verification file. Builds never submit notifications. |

@@ -1,2 +1,5 @@
 /privacy-policy /privacy 301
 /terms-of-service /terms 301
+
+# Serve the exact Search Console verification URL without an HTML redirect.
+/googlecd839e6f6a5bcd6e.html /googlecd839e6f6a5bcd6e 200

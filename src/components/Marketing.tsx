@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { products } from "@/content/products";
 import { BrandMark } from "./BrandMark";
+import { PageHero } from "./HeroBackdrop";
 
 export function Action({ href, children, secondary = false }: { href: string; children: ReactNode; secondary?: boolean }) {
-  return <a href={href} className={secondary ? "site-action secondary" : "site-action"}>{children}<ArrowUpRight size={16} aria-hidden="true" /></a>;
+  return <a href={href} className={secondary ? "site-action secondary" : "site-action"}>{children}<span className="action-icon"><ArrowUpRight size={15} aria-hidden="true" /></span></a>;
 }
 
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
@@ -12,11 +13,11 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 }
 
 export function Intro({ title, summary, label }: { title: string; summary?: string; label?: string }) {
-  return <div className="site-wrap site-intro">
+  return <PageHero><div className="site-wrap site-intro">
     {label && <p className="site-label">{label}</p>}
     <h1>{title}</h1>
     {summary && <p className="site-lead">{summary}</p>}
-  </div>;
+  </div></PageHero>;
 }
 
 export function EstateMap({ route = false }: { route?: boolean }) {
@@ -36,23 +37,27 @@ export function EstateMap({ route = false }: { route?: boolean }) {
   </svg>;
 }
 
-export function Handset({ kind, mode, eager = false }: { kind: keyof typeof products; mode: "light" | "dark"; eager?: boolean }) {
+export function Handset({ kind, mode, eager = false, sizes = "(max-width: 600px) 37vw, (max-width: 820px) 26vw, 215px" }: { kind: keyof typeof products; mode: "light" | "dark"; eager?: boolean; sizes?: string }) {
   const name = `${kind}-${mode}`;
   const height = { "personal-light": 863, "personal-dark": 865, "pro-light": 853, "pro-dark": 850 }[name];
   const detail = kind === "personal" ? "map, SOS and emergency contacts" : "operations map and incident coordination";
   return <img className="handset" src={`/brand/${name}-420.webp`}
     srcSet={[240, 420, 640].map((width) => `/brand/${name}-${width}.webp ${width}w`).join(", ")}
-    sizes="(max-width: 600px) 37vw, (max-width: 820px) 26vw, 210px"
+    sizes={sizes}
     width="420" height={height} loading={eager ? "eager" : "lazy"} decoding="async"
     alt={`${products[kind].name} ${mode}-theme concept showing ${detail} with sample data`} />;
 }
 
-export function HeroVisual() {
-  return <figure className="hero-visual">
-    <img className="hero-terrain" src="/images/command-patrol-map.webp" srcSet="/images/command-patrol-map-800.webp 800w, /images/command-patrol-map.webp 1024w" sizes="(max-width: 820px) 100vw, 58vw" width="1024" height="580" alt="" fetchPriority="high" />
-    <div className="hero-device hero-device-personal"><Handset kind="personal" mode="light" eager /></div>
-    <div className="hero-device hero-device-pro"><Handset kind="pro" mode="dark" eager /></div>
-    <figcaption>Pre-release product previews · Sample data</figcaption>
+export function DevicePair() {
+  return <figure className="device-pair">
+    <img className="device-terrain" src="/images/command-patrol-map.webp"
+      srcSet="/images/command-patrol-map-800.webp 800w, /images/command-patrol-map.webp 1024w"
+      sizes="(max-width: 820px) 90vw, 550px" width="1024" height="580" alt="" loading="lazy" decoding="async" />
+    <div className="device-pair-phones">
+      <Handset kind="personal" mode="dark" sizes="(max-width: 600px) 36vw, 202px" />
+      <Handset kind="pro" mode="light" sizes="(max-width: 600px) 36vw, 202px" />
+    </div>
+    <figcaption>Illustrative app previews · Sample data</figcaption>
   </figure>;
 }
 
@@ -67,7 +72,7 @@ export function ProductSwitch() {
             <span className={kind === "pro" ? "product-emblem pro" : "product-emblem"}><BrandMark showWordmark={false} size={58} product={kind} /></span>
             <p className="site-label">{product.label}</p>
             <h3>{product.name}</h3>
-            <p>{kind === "personal" ? "A free app for families and individuals to plan check-ins and reach trusted contacts. Estate membership is optional." : "Shift management, GPS patrol verification and incident coordination for Guards, Supervisors and estate teams."}</p>
+            <p>{kind === "personal" ? "A free app in development for families and individuals to plan check-ins and reach trusted contacts. Estate membership is optional." : "In development for guards, supervisors and estate teams coordinating shifts, patrol records and incidents."}</p>
             <TextLink href={product.path}>{kind === "personal" ? "Explore Personal Safety" : "Explore Professional Security"}</TextLink>
           </article>;
         })}

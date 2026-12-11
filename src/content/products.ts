@@ -37,27 +37,54 @@ export const products = {
 
 export const proPlans = [
   {
+    id: "essentials",
     name: "Essentials",
     price: "₦50,000",
     unit: "per month",
-    limits: "Up to 10 active Guards · 1 site",
-    detail: "For a single site planning shift records, checkpoint checks and routine reporting.",
+    guards: "Up to 10 active guards",
+    sites: "1 site",
+    detail: "For a single estate or facility that needs an organized record of each shift.",
+    features: [
+      { label: "Approval-based guard onboarding", status: "Internally tested" },
+      { label: "Shift check-ins and patrol logs", status: "In development" },
+      { label: "GPS checkpoints and missed-check alerts", status: "Planned" },
+      { label: "Monthly shift reports", status: "Planned" },
+    ],
   },
   {
-    name: "Professional",
+    id: "pro",
+    name: "Pro",
     price: "₦100,000",
     unit: "per month",
-    limits: "Up to 25 active Guards · Up to 3 sites",
-    detail: "For teams coordinating coverage across multiple gates or estates.",
+    guards: "Up to 25 active guards",
+    sites: "Up to 3 sites",
+    detail: "For supervisors coordinating coverage across more than one site.",
+    features: [
+      { label: "Essentials feature scope", status: "By feature status" },
+      { label: "Supervisor Web Command sign-in", status: "Internally tested" },
+      { label: "Supervisor shift reconciliation", status: "In development" },
+      { label: "SMS and WhatsApp alerts", status: "In development" },
+      { label: "AI-assisted alert summaries", status: "Planned" },
+    ],
   },
   {
+    id: "security-company",
     name: "Security Company",
     price: "₦3,500",
-    unit: "per active Guard per month",
-    limits: "Minimum 30 active Guards · Unlimited client sites",
-    detail: "For security providers overseeing multiple client estates.",
+    unit: "per active guard per month",
+    guards: "Minimum 30 active guards",
+    sites: "Unlimited client sites",
+    detail: "For security providers that manage guards across client estates.",
+    features: [
+      { label: "Pro feature scope", status: "By feature status" },
+      { label: "Multi-estate supervisor switching", status: "Internally tested" },
+      { label: "Separate estate and provider workspaces", status: "Internally tested" },
+      { label: "Guard appraisal workflows", status: "Planned" },
+    ],
   },
 ] as const;
+
+export type ProPlan = (typeof proPlans)[number];
 
 export const productFaqs = [
   {

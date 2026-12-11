@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/HeroBackdrop";
 import { Intro, TextLink, Trail } from "@/components/Marketing";
 import { articleDate, articles, relatedArticles, type Article } from "@/content/articles";
 
@@ -29,13 +30,13 @@ export function BlogPage() {
 export function ArticlePage({ article }: { article: Article }) {
   const related = relatedArticles(article);
   return <article>
-    <div className="site-wrap article-intro">
+    <PageHero><div className="site-wrap article-intro">
       <Trail parent={{ path: "/blog", label: "Blog" }} current={article.category} />
       <h1>{article.title}</h1>
       <p className="site-lead">{article.description}</p>
       <ArticleDetails article={article} />
       {article.modified && <p className="article-byline">Updated <time dateTime={article.modified}>{articleDate(article.modified)}</time></p>}
-    </div>
+    </div></PageHero>
     <div className="site-light surface-light">
       <div className="site-wrap site-section site-prose article-prose">
         <img src={article.cover} alt={article.coverAlt} width={article.coverWidth} height={article.coverHeight} loading="lazy" />

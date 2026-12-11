@@ -2,7 +2,7 @@ import { Closing, Intro, ProductSwitch, TextLink } from "@/components/Marketing"
 
 export function PlatformPage() {
   return <>
-    <Intro title="One connected security platform" summary="Black Carapace helps individuals plan for emergencies. Black Carapace Pro helps professional teams run and review security operations. Approved estate membership connects the two when assistance is eligible." />
+    <Intro title="One connected security platform" summary="Black Carapace is in development for individuals planning for emergencies. Black Carapace Pro is in development for professional security teams. A planned workflow would connect the two through approved estate membership." />
     <ProductSwitch />
     <section id="development-status" className="site-wrap site-section site-split">
       <h2>Development and release status</h2>

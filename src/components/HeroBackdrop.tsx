@@ -1,35 +1,39 @@
-import DotField from "@/components/ui/DotField";
+import { useSyncExternalStore, type ReactNode } from "react";
+import DotField from "./ui/DotField";
 
-export function HeroBackdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Interactive WebGL2 DotField sitting behind the architectural grid */}
-      <div className="absolute inset-0">
-        <DotField
-          dotRadius={1.45}
-          dotSpacing={18}
-          pattern="grid"
-          gradientFrom="#B5CF84"
-          gradientTo="#60A5FA"
-          gradientAngle={135}
-          cursorRadius={240}
-          bulgeStrength={0.6}
-          glowColor="#F5F5EF"
-          glowRadius={180}
-          glowIntensity={0.85}
-          baseOpacity={0.34}
-          waveAmplitude={2}
-          sparkle={false}
-          speed={0.85}
-          opacity={0.82}
-        />
-      </div>
+const animatedField = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-      {/* Horizontal & vertical architectural grid layered crisply over DotField */}
-      <div className="bc-hero-grid absolute inset-0" />
+function subscribeToFieldPreference(callback: () => void) {
+  const media = window.matchMedia(animatedField);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
 
-      {/* Subtle bottom ground blend */}
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#09090B]" />
-    </div>
+export function PageHero({ children }: { children: ReactNode }) {
+  const animated = useSyncExternalStore(
+    subscribeToFieldPreference,
+    () => window.matchMedia(animatedField).matches,
+    () => false,
   );
+
+  return <div className="page-hero">
+    <div className="page-hero-atmosphere" aria-hidden="true">
+      {animated && <DotField
+        gradientFrom="#10b981"
+        gradientTo="#84cc16"
+        dotRadius={1.5}
+        dotSpacing={14}
+        cursorRadius={240}
+        bulgeStrength={0.6}
+        glowRadius={160}
+        glowColor="#e3fbd1"
+        baseOpacity={0.48}
+        opacity={0.65}
+        maxDevicePixelRatio={1.5}
+        holdToZoom={false}
+        intro={false}
+      />}
+    </div>
+    {children}
+  </div>;
 }

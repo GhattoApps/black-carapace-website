@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, LoaderCircle } from "lucide-react";
 import { siteConfig } from "@/lib/config";
+import type { ProPlan } from "@/content/products";
 
 interface FormValues {
   fullName: string;
@@ -39,7 +40,9 @@ const ENQUIRY_OPTIONS = [
   "General question",
 ];
 
-export function ContactForm({ interest }: { interest?: "personal" | "business" }) {
+export function ContactForm({ interest, plan }: { interest?: "personal" | "business"; plan?: ProPlan }) {
+  const planLabel = plan ? `Black Carapace Pro — ${plan.name}` : null;
+
   const [values, setValues] = useState<FormValues>(() => {
     if (interest === "personal") {
       return { ...INITIAL_VALUES, roleType: "Individual or family", enquiryType: "Early access" };
@@ -101,6 +104,7 @@ export function ContactForm({ interest }: { interest?: "personal" | "business" }
       data.organization.trim() ? `Estate or organization: ${data.organization.trim()}` : null,
       `Organization type: ${data.roleType}`,
       `Topic: ${data.enquiryType}`,
+      planLabel ? `Selected plan: ${planLabel}` : null,
       data.message.trim() ? `Message: ${data.message.trim()}` : null,
     ]
       .filter(Boolean)
@@ -142,7 +146,7 @@ export function ContactForm({ interest }: { interest?: "personal" | "business" }
           organization: values.organization.trim() || "Individual or family",
           roleType: values.roleType,
           enquiryType: values.enquiryType,
-          message: values.message.trim(),
+          message: [planLabel && `Selected plan: ${planLabel}`, values.message.trim()].filter(Boolean).join("\n\n"),
           website: values.companyWebsite,
         }),
       });
@@ -192,6 +196,10 @@ export function ContactForm({ interest }: { interest?: "personal" | "business" }
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveNotice}
       </div>
+
+      {planLabel && <div className="selected-plan">
+        <p>Selected plan</p><strong>{planLabel}</strong>
+      </div>}
 
       {!hasEndpoint && (
         <div className="rounded-[10px] border border-[#D8DDD5] bg-[#F7F8F5] p-4 space-y-1">

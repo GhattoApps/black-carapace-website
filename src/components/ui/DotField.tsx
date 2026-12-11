@@ -611,7 +611,10 @@ const DotField = ({
       gl.uniform1f(u.uBase, s.light ? Math.min(1, s.base * 1.3) : s.base);
       gl.uniform1f(u.uLight, s.light ? 1 : 0);
       gl.uniform1f(u.uOpacity, s.opacity);
-      if (count) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+      if (count) {
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+        if (!canvas.hasAttribute("data-drawn")) canvas.setAttribute("data-drawn", "");
+      }
 
       const moving =
         Math.abs(pointer.x - lens.x) + Math.abs(pointer.y - lens.y) > 0.05 ||
@@ -649,6 +652,7 @@ const DotField = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (!settingsRef.current.interactive) return;
       const spot = locate(event);
       pointer.x = spot.x;
       pointer.y = spot.y;
@@ -656,6 +660,7 @@ const DotField = ({
       wake();
     };
     const onPointerDown = (event: PointerEvent) => {
+      if (!settingsRef.current.interactive || !settingsRef.current.holdToZoom) return;
       const spot = locate(event);
       pointer.x = spot.x;
       pointer.y = spot.y;
@@ -681,6 +686,7 @@ const DotField = ({
 
     const onLost = (event: Event) => {
       event.preventDefault();
+      canvas.removeAttribute("data-drawn");
       lost = true;
       cancelAnimationFrame(raf);
       raf = 0;
@@ -711,6 +717,7 @@ const DotField = ({
     wake();
 
     return () => {
+      canvas.removeAttribute("data-drawn");
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
