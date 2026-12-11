@@ -1,0 +1,36 @@
+# Black Carapace
+
+> Public reference for the Black Carapace website, the Personal Safety app and Black Carapace Pro, backed by the canonical public pages at https://blackcarapace.com/.
+
+## Product scope and release status
+
+Black Carapace is developing two applications for Nigeria. The free [Personal Safety app](https://blackcarapace.com/personal-safety) is designed for individuals, families, property owners and estate residents. [Black Carapace Pro](https://blackcarapace.com/professional-security) is designed for guards, supervisors, security providers and authorized estate or property managers. Both apps are in development and neither has a verified public release.
+
+The [development status](https://blackcarapace.com/platform#development-status) distinguishes internal testing from release readiness. Approval-based guard onboarding, separate estate and provider workspaces, private photo storage and supervisor Web Command sign-in have been tested internally. Pro shift check-ins, offline syncing and estate emergency coordination are in development. The public Personal Safety experience, privacy-protected resident reports and AI-assisted reviews are planned. Some app previews contain illustrative data.
+
+## How the apps would work
+
+- **Personal Safety:** Personal SOS, trusted contacts, consent-based location sharing and check-in timers are planned. An estate membership is optional.
+- **Professional Security:** Intended workflows cover shift management, GPS checkpoint verification, patrol evidence, estate mapping, supervisor review and incident coordination. Planned AI-assisted review is intended to support human judgement.
+- **Approved estate membership:** Residents would apply for membership or accept an invitation. After approval, eligible requests could reach an authorized estate security team. Information visible to residents would be limited to what is shared for their role.
+
+Availability and connectivity can affect notification or response. Neither app guarantees emergency assistance. See [How it works](https://blackcarapace.com/how-it-works) and the [product introduction](https://blackcarapace.com/blog/introducing-black-carapace) for context.
+
+## Indicative pricing
+
+| Application or plan | Price | Limits |
+| --- | --- | --- |
+| Personal Safety | Free | Optional estate membership |
+| Black Carapace Pro Essentials | ₦50,000 per month | Up to 10 active guards and 1 site |
+| Black Carapace Pro | ₦100,000 per month | Up to 25 active guards and 3 sites |
+| Black Carapace Pro Security Company | ₦3,500 per active guard per month | Minimum 30 active guards and unlimited client sites |
+
+The Pro prices and scopes are indicative. Pilot availability, features and final terms are confirmed separately. The website does not offer a public subscription purchase. An enquiry does not create an account or a purchase. See [plan pricing and status](https://blackcarapace.com/pricing).
+
+## Publisher, enquiries and policies
+
+Black Carapace is the developer and publisher. See [About Us](https://blackcarapace.com/about) for the company's purpose and [Contact](https://blackcarapace.com/contact) for early-access and business enquiries. The website provides a copyable summary when online enquiry delivery is unavailable.
+
+- [Website Privacy Policy](https://blackcarapace.com/privacy)
+- [Website Terms of Service](https://blackcarapace.com/terms)
+- [Black Carapace blog](https://blackcarapace.com/blog)

@@ -18,3 +18,13 @@ Approved membership in a participating estate can connect residents and authoriz
 - [Launch article](https://blackcarapace.com/blog/introducing-black-carapace): Why Black Carapace is developing two connected applications.
 - [About](https://blackcarapace.com/about): The team’s purpose and public product description.
 - [Contact](https://blackcarapace.com/contact): Early access and business enquiries.
+
+## Pricing and availability
+
+Personal Safety is designed to be free. Black Carapace Pro's indicative early-access pricing is ₦50,000 per month for Essentials, ₦100,000 per month for Pro, or ₦3,500 per active guard per month for Security Company with a 30-active-guard minimum. No public subscription purchase is offered. See [pricing](https://blackcarapace.com/pricing) for limits and feature status.
+
+## Publisher and reference
+
+- [Black Carapace](https://blackcarapace.com/about): Publisher of the public website and developer of both apps.
+- [Enquiries](https://blackcarapace.com/contact): Early-access and business enquiry options. The form clearly states whether it is configured for delivery.
+- [Product and policy reference](https://blackcarapace.com/llms-full.txt): Expanded reference for the public product pages and workflow guides.

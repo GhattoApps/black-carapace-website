@@ -37,14 +37,14 @@ export function EstateMap({ route = false }: { route?: boolean }) {
   </svg>;
 }
 
-export function Handset({ kind, mode, eager = false, sizes = "(max-width: 600px) 37vw, (max-width: 820px) 26vw, 215px" }: { kind: keyof typeof products; mode: "light" | "dark"; eager?: boolean; sizes?: string }) {
+export function Handset({ kind, mode, eager = false, priority = false, sizes = "(max-width: 600px) 37vw, (max-width: 820px) 26vw, 215px" }: { kind: keyof typeof products; mode: "light" | "dark"; eager?: boolean; priority?: boolean; sizes?: string }) {
   const name = `${kind}-${mode}`;
   const height = { "personal-light": 863, "personal-dark": 865, "pro-light": 853, "pro-dark": 850 }[name];
   const detail = kind === "personal" ? "map, SOS and emergency contacts" : "operations map and incident coordination";
   return <img className="handset" src={`/brand/${name}-420.webp`}
     srcSet={[240, 420, 640].map((width) => `/brand/${name}-${width}.webp ${width}w`).join(", ")}
     sizes={sizes}
-    width="420" height={height} loading={eager ? "eager" : "lazy"} decoding="async"
+    width="420" height={height} loading={eager || priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async"
     alt={`${products[kind].name} ${mode}-theme concept showing ${detail} with sample data`} />;
 }
 
@@ -52,7 +52,7 @@ export function DevicePair() {
   return <figure className="device-pair">
     <img className="device-terrain" src="/images/command-patrol-map.webp"
       srcSet="/images/command-patrol-map-800.webp 800w, /images/command-patrol-map.webp 1024w"
-      sizes="(max-width: 820px) 90vw, 550px" width="1024" height="580" alt="" loading="lazy" decoding="async" />
+      sizes="(max-width: 820px) 90vw, 550px" width="1024" height="580" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     <div className="device-pair-phones">
       <Handset kind="personal" mode="dark" sizes="(max-width: 600px) 36vw, 202px" />
       <Handset kind="pro" mode="light" sizes="(max-width: 600px) 36vw, 202px" />

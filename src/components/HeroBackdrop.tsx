@@ -1,5 +1,6 @@
-import { useSyncExternalStore, type ReactNode } from "react";
-import DotField from "./ui/DotField";
+import { lazy, Suspense, useSyncExternalStore, type ReactNode } from "react";
+
+const DotField = lazy(() => import("./ui/DotField"));
 
 const animatedField = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
@@ -18,7 +19,7 @@ export function PageHero({ children }: { children: ReactNode }) {
 
   return <div className="page-hero">
     <div className="page-hero-atmosphere" aria-hidden="true">
-      {animated && <DotField
+      {animated && <Suspense fallback={null}><DotField
         gradientFrom="#10b981"
         gradientTo="#84cc16"
         dotRadius={1.5}
@@ -32,7 +33,7 @@ export function PageHero({ children }: { children: ReactNode }) {
         maxDevicePixelRatio={1.5}
         holdToZoom={false}
         intro={false}
-      />}
+      /></Suspense>}
     </div>
     {children}
   </div>;

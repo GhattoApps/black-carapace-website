@@ -19,7 +19,7 @@ function StoreBadge({ platform, app, href }: { platform: "ios" | "android"; app:
   </>;
 
   return href
-    ? <a className="store-badge" href={href} aria-label={`View ${app} on ${store}`}>{content}</a>
+    ? <a className="store-badge" href={href} rel="noopener noreferrer" aria-label={`View ${app} on ${store}`}>{content}</a>
     : <span className="store-badge">{content}</span>;
 }
 

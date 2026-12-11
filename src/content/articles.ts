@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 interface ArticleMeta {
   title: string;
+  seoTitle?: string;
   description: string;
   author: string;
   authorPath: string;
@@ -9,6 +10,7 @@ interface ArticleMeta {
   modified?: string;
   category: string;
   cover: string;
+  coverSrcSet?: string;
   coverAlt: string;
   coverWidth: number;
   coverHeight: number;

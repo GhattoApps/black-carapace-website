@@ -27,6 +27,9 @@ function schemaFor(route: PublicRoute) {
     "@id": organizationId,
     name: "Black Carapace",
     url: url("/"),
+    ...(siteConfig.contactEndpoint ? {
+      contactPoint: { "@type": "ContactPoint", contactType: "general inquiries", url: url("/contact") },
+    } : {}),
     logo: { "@type": "ImageObject", url: url("/brand/personal-512.png"), width: 512, height: 512 },
     ...(siteConfig.socialLinks.length ? { sameAs: siteConfig.socialLinks.map(({ href }) => href) } : {}),
   };
@@ -54,11 +57,14 @@ function schemaFor(route: PublicRoute) {
   }
   if (route.product) {
     const product = products[route.product];
+    const listings = siteConfig.storeListings[route.product];
+    const systems = [listings.ios && "iOS", listings.android && "Android"].filter(Boolean);
     entries.push({
       ...schema, "@type": "SoftwareApplication", "@id": url(`${route.path}#app`),
       name: product.name, description: product.description, url: url(route.path),
       applicationCategory: route.product === "personal" ? "LifestyleApplication" : "BusinessApplication",
       creativeWorkStatus: "In development",
+      ...(systems.length ? { operatingSystem: systems.join(", ") } : {}),
       ...(route.product === "personal" ? { isAccessibleForFree: true } : {}),
       publisher: { "@id": organizationId }, image: url(product.image),
     });

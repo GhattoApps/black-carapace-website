@@ -14,7 +14,7 @@ export function ProductPage({ kind }: { kind: keyof typeof products }) {
         <div className="site-actions"><Action href={product.intent}>{product.cta}</Action><DownLink href="#capabilities">Explore capabilities</DownLink></div>
       </div>
       <figure className={kind === "pro" ? "product-figure pro-figure" : "product-figure"}>
-        <div className="product-handsets"><Handset kind={kind} mode="light" eager /><Handset kind={kind} mode="dark" eager /></div>
+        <div className="product-handsets"><Handset kind={kind} mode="light" priority /><Handset kind={kind} mode="dark" eager /></div>
         <figcaption>Pre-release product previews · Sample data</figcaption>
       </figure>
     </section></PageHero>

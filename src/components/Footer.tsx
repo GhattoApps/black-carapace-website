@@ -19,8 +19,8 @@ export function Footer() {
         </div>
         {groups.map(({ title, links }) => <nav aria-label={title} key={title}><h2>{title}</h2>
           <ul>{links.map(([path, label]) => <li key={path}><a href={path}>{label}</a></li>)}
-          {title === "Company" && siteConfig.socialLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
-          {title === "Products" && siteConfig.appSignInUrl && <li><a href={siteConfig.appSignInUrl}>Web Command sign-in</a></li>}</ul>
+          {title === "Company" && siteConfig.socialLinks.map(({ href, label }) => <li key={href}><a href={href} rel="noopener noreferrer">{label}</a></li>)}
+          {title === "Products" && siteConfig.appSignInUrl && <li><a href={siteConfig.appSignInUrl} rel="noopener noreferrer">Web Command sign-in</a></li>}</ul>
         </nav>)}
       </div>
       <div className="site-footer-note"><span>© Black Carapace</span><span>Both mobile apps are in development.</span></div>

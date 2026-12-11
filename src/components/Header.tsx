@@ -76,7 +76,7 @@ export function Header() {
         <summary ref={summary} aria-label="Navigation menu"><Menu size={21} className="menu-open-icon" aria-hidden="true" /><X size={21} className="menu-close-icon" aria-hidden="true" /></summary>
         <nav aria-label="Mobile navigation">
           {links}<a href="/solutions">Solutions</a><a href="/contact">Request early access</a>
-          {siteConfig.appSignInUrl && <a href={siteConfig.appSignInUrl}>Web Command sign-in</a>}
+          {siteConfig.appSignInUrl && <a href={siteConfig.appSignInUrl} rel="noopener noreferrer">Web Command sign-in</a>}
         </nav>
       </details>
     </div>
